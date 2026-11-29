@@ -1,31 +1,30 @@
-# crootagent.github.io 🌐
+# crootagent.github.io
 
-Landing page resmi dan portal dokumentasi untuk **CRootAgent** — asisten pengembang cerdas (*CLI agentic coding assistant*) ultra-ringan berbasis Rust.
+Landing page resmi untuk **Lontar CLI**: asisten coding terminal dan workspace dokumen lokal berbasis Rust (`CRootAgent/crootagent`).
 
-Aplikasi web ini dibangun dengan filosofi **CrootJS** (vanilla JavaScript ES6+ modules via CDN tanpa bundler atau dependensi berat):
-- Memisahkan HTML, CSS, dan JS ke dalam berkas independen.
-- Menggunakan `croot.js` (`api.js`, `element.js`, `useragent.js`) untuk memanggil API GitHub Releases.
-- Mendeteksi sistem operasi pengguna secara dinamis dan menyediakan tombol unduh 1-klik untuk binary yang sesuai (Linux, macOS Apple Silicon / Intel, Windows).
-- Menyediakan skrip instalasi instan (`install.sh` dan `install.ps1`).
+## Arsitektur Web
 
----
+- **Framework:** Vite + React
+- **Runtime & Data Browser:** [CrootJS v0.0.28](https://croot.js.org/) (`api.min.js`, `useragent.min.js`, `toast.min.js`) dimuat langsung via ES module CDN untuk mengambil metadata rilis GitHub terbaru, mendeteksi target OS pengguna, dan menampilkan toast konfirmasi.
+- **Animasi & Interaksi:** `gsap`, `motion`, `animejs`, dan `@react-spring/web` dengan dukungan penuh `prefers-reduced-motion`.
+- **Skrip Installer:** `install.sh` (macOS/Linux) dan `install.ps1` (Windows PowerShell) ikut tersalin ke hasil build (`dist/`) melalui `public/`.
 
-## 🚀 Menjalankan Secara Lokal
-
-Karena menggunakan ES Module (`<script type="module">`), buka proyek menggunakan server HTTP lokal:
+## Menjalankan Secara Lokal
 
 ```bash
-# Python
-python3 -m http.server 8080
-
-# Atau buka di browser:
-# http://localhost:8080
+npm install
+npm run dev
 ```
 
----
+Build produksi:
 
-## 📄 Lisensi & Kontribusi
+```bash
+npm run build
+npm run preview
+```
 
-Proyek ini dilisensikan di bawah **GNU General Public License v3.0 (GPL-3.0)**.  
-Bagian dari Proyek 2 D4 Teknik Informatika, Universitas Logistik dan Bisnis Internasional (ULBI), Bandung.  
+## Lisensi & Kontribusi
+
+Dilisensikan di bawah **GNU General Public License v3.0 (GPL-3.0)**.
+Bagian dari Proyek 2 D4 Teknik Informatika, Universitas Logistik dan Bisnis Internasional (ULBI), Bandung.
 Pengembang: **Ahmad Zakky Nurfauzan** (NIM: **714250028**).
