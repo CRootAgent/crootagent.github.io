@@ -48,6 +48,14 @@ export default function Footer({ onOpenLegal }) {
           >
             Rilis Resmi
           </a>
+          <a
+            href="https://crootagent.github.io/presentasi/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="footer-link"
+          >
+            Presentasi 3D
+          </a>
         </nav>
       </div>
     </footer>
