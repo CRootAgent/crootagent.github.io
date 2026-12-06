@@ -16,15 +16,15 @@ export default function ComparisonSection() {
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const cards = el.querySelectorAll('.platform-card');
       gsap.from(cards, {
-        opacity: 0.92,
-        y: 8,
-        duration: 0.25,
-        stagger: 0.04,
+        opacity: 0.25,
+        y: 14,
+        duration: 0.52,
+        stagger: 0.09,
         ease: 'power2.out',
         clearProps: 'opacity,transform',
         scrollTrigger: {
           trigger: el,
-          start: 'top 88%',
+          start: 'top 86%',
           once: true,
         },
       });

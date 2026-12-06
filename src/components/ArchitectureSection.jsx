@@ -40,10 +40,10 @@ export default function ArchitectureSection() {
       });
 
       gsap.from(steps, {
-        opacity: 0.9,
-        y: 12,
-        duration: 0.3,
-        stagger: 0.06,
+        opacity: 0.25,
+        y: 16,
+        duration: 0.6,
+        stagger: 0.1,
         ease: 'power2.out',
         clearProps: 'opacity,transform',
         scrollTrigger: {

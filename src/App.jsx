@@ -10,7 +10,7 @@ import ComparisonSection from './components/ComparisonSection';
 import ReleaseSection from './components/ReleaseSection';
 import CommandReference from './components/CommandReference';
 import Footer from './components/Footer';
-import { API_LATEST_RELEASE } from './data/lontar';
+import { API_LATEST_RELEASE, API_MOBILE_RELEASE } from './data/lontar';
 import { crootGetJSON, crootIsMobile, crootToast } from './lib/croot';
 import { detectUserOS } from './lib/platform';
 
@@ -18,15 +18,26 @@ const LegalModal = lazy(() => import('./components/LegalModal'));
 
 const INITIAL_RELEASE = {
   status: 'loading',
-  tagName: 'v0.2.0',
-  dateLabel: '25 November 2026',
+  tagName: 'v1.3',
+  dateLabel: '6 Desember 2026',
   assets: [],
   message: '',
 };
 
+function formatReleaseDate(rawDate) {
+  return rawDate
+    ? new Date(rawDate).toLocaleDateString('id-ID', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+      })
+    : '6 Desember 2026';
+}
+
 export default function App() {
   const [userOS, setUserOS] = useState(() => detectUserOS(false));
   const [releaseState, setReleaseState] = useState(INITIAL_RELEASE);
+  const [mobileReleaseState, setMobileReleaseState] = useState(INITIAL_RELEASE);
   const [liveNotice, setLiveNotice] = useState('');
   const [legalModal, setLegalModal] = useState({ open: false, tab: 'privacy' });
 
@@ -56,42 +67,70 @@ export default function App() {
 
   const fetchRelease = useCallback(async () => {
     setReleaseState((prev) => ({ ...prev, status: 'loading', message: '' }));
-    try {
-      const { status, data } = await crootGetJSON(API_LATEST_RELEASE);
-      if (status === 200 && data && Array.isArray(data.assets) && data.assets.length > 0) {
-        const rawDate = data.published_at || data.created_at;
-        const formattedDate = rawDate
-          ? new Date(rawDate).toLocaleDateString('id-ID', {
-              year: 'numeric',
-              month: 'long',
-              day: 'numeric',
-            })
-          : '25 November 2026';
+    setMobileReleaseState((prev) => ({ ...prev, status: 'loading', message: '' }));
 
+    const [cliRes, mobRes] = await Promise.allSettled([
+      crootGetJSON(API_LATEST_RELEASE),
+      crootGetJSON(API_MOBILE_RELEASE),
+    ]);
+
+    if (cliRes.status === 'fulfilled') {
+      const { status, data } = cliRes.value;
+      if (status === 200 && data && Array.isArray(data.assets) && data.assets.length > 0) {
         setReleaseState({
           status: 'ready',
-          tagName: data.tag_name || 'v0.2.0',
-          dateLabel: formattedDate,
+          tagName: data.tag_name || 'v1.3',
+          dateLabel: formatReleaseDate(data.published_at || data.created_at),
           assets: data.assets,
           message: '',
         });
       } else {
         setReleaseState({
           status: 'error',
-          tagName: 'v0.2.0',
-          dateLabel: '25 November 2026',
+          tagName: 'v1.3',
+          dateLabel: '6 Desember 2026',
           assets: [],
           message:
             (data && data.message) || 'API GitHub Releases tidak tersedia atau terkena batas laju.',
         });
       }
-    } catch {
+    } else {
       setReleaseState({
         status: 'error',
-        tagName: 'v0.2.0',
-        dateLabel: '25 November 2026',
+        tagName: 'v1.3',
+        dateLabel: '6 Desember 2026',
         assets: [],
         message: 'Gagal menghubungi GitHub Releases API.',
+      });
+    }
+
+    if (mobRes.status === 'fulfilled') {
+      const { status, data } = mobRes.value;
+      if (status === 200 && data && Array.isArray(data.assets) && data.assets.length > 0) {
+        setMobileReleaseState({
+          status: 'ready',
+          tagName: data.tag_name || 'v1.3',
+          dateLabel: formatReleaseDate(data.published_at || data.created_at),
+          assets: data.assets,
+          message: '',
+        });
+      } else {
+        setMobileReleaseState({
+          status: 'error',
+          tagName: 'v1.3',
+          dateLabel: '6 Desember 2026',
+          assets: [],
+          message:
+            (data && data.message) || 'Rilis APK GitHub belum merespons.',
+        });
+      }
+    } else {
+      setMobileReleaseState({
+        status: 'error',
+        tagName: 'v1.3',
+        dateLabel: '6 Desember 2026',
+        assets: [],
+        message: 'Gagal mengambil rilis APK dari GitHub API.',
       });
     }
   }, []);
@@ -101,9 +140,17 @@ export default function App() {
   }, [fetchRelease]);
 
   const matchedAsset = useMemo(() => {
+    if (userOS.isMobileApk) {
+      const apkAssets = mobileReleaseState.assets || [];
+      return (
+        apkAssets.find((a) => a.name.endsWith('.apk') && !a.name.includes('unsigned')) ||
+        apkAssets.find((a) => a.name.endsWith('.apk')) ||
+        null
+      );
+    }
     if (!userOS.assetName || !releaseState.assets.length) return null;
     return releaseState.assets.find((a) => a.name === userOS.assetName) || null;
-  }, [userOS.assetName, releaseState.assets]);
+  }, [userOS.isMobileApk, userOS.assetName, mobileReleaseState.assets, releaseState.assets]);
 
   const handleCopyCommand = useCallback(async (text, successLabel) => {
     try {
@@ -163,6 +210,7 @@ export default function App() {
 
         <ReleaseSection
           releaseState={releaseState}
+          mobileReleaseState={mobileReleaseState}
           onRetryFetch={fetchRelease}
           onCopyCommand={handleCopyCommand}
         />

@@ -57,8 +57,9 @@
 
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-micro: 150ms;
-  --dur-ui: 220ms;
+  --dur-micro: 240ms;
+  --dur-ui: 380ms;
+  --dur-calm: 560ms;
 }
 
 :root[data-theme="light"] {

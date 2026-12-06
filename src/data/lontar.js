@@ -3,6 +3,11 @@ export const API_LATEST_RELEASE = `https://api.github.com/repos/${GITHUB_REPO}/r
 export const RELEASES_PAGE = `https://github.com/${GITHUB_REPO}/releases/latest`;
 export const REPO_PAGE = `https://github.com/${GITHUB_REPO}`;
 
+export const GITHUB_MOBILE_REPO = 'CRootAgent/crootagent-mobile';
+export const API_MOBILE_RELEASE = `https://api.github.com/repos/${GITHUB_MOBILE_REPO}/releases/latest`;
+export const MOBILE_RELEASES_PAGE = `https://github.com/${GITHUB_MOBILE_REPO}/releases/latest`;
+export const MOBILE_REPO_PAGE = `https://github.com/${GITHUB_MOBILE_REPO}`;
+
 // Authentic ASCII block mark from install.sh / install.ps1
 export const LONTAR_ASCII_ROWS = [
   '  ██        ▄██▄',
@@ -48,7 +53,7 @@ export const TUI_MODES = [
     description:
       'Mengindeks dokumen lokal dan menyusun Study Guide, PRD, atau Tasklist beserta kutipan sumber yang tersimpan permanen di SQLite.',
     lines: [
-      { kind: 'accent', text: '> @[docs/spesifikasi.pdf] Buat PRD & daftar tugas v0.2' },
+      { kind: 'accent', text: '> @[docs/spesifikasi.pdf] Buat PRD & daftar tugas v1.3' },
       { kind: 'plain', text: 'ingest SQLite chunks + indeks BM25 lokal' },
       { kind: 'plain', text: 'cmd    lontar prd / study-guide / tasklist' },
       { kind: 'amber', text: 'ekspor: ringkasan Markdown tersimpan ke sesi aktif' },
@@ -315,6 +320,16 @@ export const FALLBACK_ASSETS = [
     name: 'lontar-windows-x86_64.zip',
     size: 4913736,
     downloadUrl: `${RELEASES_PAGE}`,
+    shaUrl: null,
+  },
+];
+
+export const FALLBACK_MOBILE_ASSETS = [
+  {
+    osLabel: 'Android APK (Siap Pasang)',
+    name: 'lontar-v1.3.apk',
+    size: 7573359,
+    downloadUrl: `${MOBILE_RELEASES_PAGE}`,
     shaUrl: null,
   },
 ];

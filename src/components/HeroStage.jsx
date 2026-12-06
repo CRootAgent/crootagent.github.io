@@ -26,7 +26,7 @@ export default function HeroStage({ userOS, release, matchedAsset, onCopyCommand
   const specimenWrapRef = useRef(null);
   const backdropBandRef = useRef(null);
 
-  // GSAP ScrollTrigger compositor-only parallax on desktop hero
+  // GSAP ScrollTrigger compositor-only parallax on desktop hero (relaxed scrub)
   useEffect(() => {
     const hero = heroRef.current;
     if (!hero) return;
@@ -35,37 +35,37 @@ export default function HeroStage({ userOS, release, matchedAsset, onCopyCommand
     mm.add('(min-width: 1021px) and (prefers-reduced-motion: no-preference)', () => {
       if (copyWrapRef.current) {
         gsap.to(copyWrapRef.current, {
-          y: -28,
+          y: -26,
           ease: 'none',
           scrollTrigger: {
             trigger: hero,
             start: 'top top',
             end: 'bottom top',
-            scrub: 0.65,
+            scrub: 1.0,
           },
         });
       }
       if (specimenWrapRef.current) {
         gsap.to(specimenWrapRef.current, {
-          y: 38,
+          y: 34,
           ease: 'none',
           scrollTrigger: {
             trigger: hero,
             start: 'top top',
             end: 'bottom top',
-            scrub: 0.65,
+            scrub: 1.0,
           },
         });
       }
       if (backdropBandRef.current) {
         gsap.to(backdropBandRef.current, {
-          yPercent: 22,
+          yPercent: 20,
           ease: 'none',
           scrollTrigger: {
             trigger: hero,
             start: 'top top',
             end: 'bottom top',
-            scrub: 0.8,
+            scrub: 1.15,
           },
         });
       }
@@ -81,7 +81,7 @@ export default function HeroStage({ userOS, release, matchedAsset, onCopyCommand
     }
   }, [userOS.os]);
 
-  // Anime.js: resolve Lontar ASCII block emblem rows once on mount
+  // Anime.js: calmly resolve Lontar ASCII block emblem rows on mount
   useEffect(() => {
     if (prefersReducedMotion || !asciiRef.current) return;
     const rows = asciiRef.current.querySelectorAll('.ascii-row');
@@ -89,10 +89,10 @@ export default function HeroStage({ userOS, release, matchedAsset, onCopyCommand
 
     const anim = animate(rows, {
       opacity: [0.35, 1],
-      translateX: [-6, 0],
-      delay: stagger(42),
-      duration: 320,
-      ease: 'outQuad',
+      translateX: [-8, 0],
+      delay: stagger(72),
+      duration: 560,
+      ease: 'outCubic',
     });
 
     return () => {
@@ -100,11 +100,11 @@ export default function HeroStage({ userOS, release, matchedAsset, onCopyCommand
     };
   }, [prefersReducedMotion]);
 
-  // React Spring: tactile hover tilt + settle for the interactive TUI specimen
+  // React Spring: gentle hover tilt + settle for the interactive TUI specimen
   const [springStyle, springApi] = useSpring(() => ({
     rotateX: 0,
     rotateY: 0,
-    config: { tension: 280, friction: 28, clamp: true },
+    config: { tension: 170, friction: 28, clamp: true },
   }));
 
   const handleSpecimenMove = (e) => {
@@ -157,12 +157,13 @@ export default function HeroStage({ userOS, release, matchedAsset, onCopyCommand
             >
               {primaryLabel}
             </motion.a>
-            <a href={WEB_APP_URL} className="btn btn-secondary">
+            <motion.a
+              href={WEB_APP_URL}
+              className="btn btn-secondary hero-web-btn"
+              whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
+            >
               Buka Lontar Web
-            </a>
-            <a href="#demo" className="btn btn-secondary">
-              Coba Demo
-            </a>
+            </motion.a>
           </div>
 
           <p className="hero-os-note tabular">
@@ -248,7 +249,7 @@ export default function HeroStage({ userOS, release, matchedAsset, onCopyCommand
                       <motion.span
                         layoutId="tui-active-pill"
                         className="tui-tab-pill"
-                        transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                        transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
                       />
                     )}
                     {mode.label}
@@ -273,7 +274,7 @@ export default function HeroStage({ userOS, release, matchedAsset, onCopyCommand
               </pre>
               <div className="tui-spec-meta">
                 <span>
-                  Versi aktif: <strong>{release?.tagName || 'v0.2.0'}</strong>
+                  Versi aktif: <strong>{release?.tagName || 'v1.3'}</strong>
                 </span>
                 <span>
                   Tools siap: <strong>12 bawaan</strong>
@@ -291,10 +292,10 @@ export default function HeroStage({ userOS, release, matchedAsset, onCopyCommand
                 role="tabpanel"
                 aria-labelledby={`tab-mode-${activeMode.id}`}
                 className="tui-mode-panel"
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={prefersReducedMotion ? undefined : { opacity: 0, y: -4 }}
-                transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
+                transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
               >
                 <div className="tui-mode-head">
                   <span className="tui-mode-title">Mode {activeMode.label}</span>

@@ -1,6 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-
-const WEB_APP_URL = 'https://crootagent.github.io/lontar/';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 
 const SCENARIOS = [
   {
@@ -49,88 +48,147 @@ const SCENARIOS = [
 ];
 
 export default function InteractiveDemoSection() {
+  const prefersReducedMotion = useReducedMotion();
   const [selectedId, setSelectedId] = useState(SCENARIOS[0].id);
   const [customInput, setCustomInput] = useState(SCENARIOS[0].prompt);
-  const [running, setRunning] = useState(false);
-  const [phase, setPhase] = useState('done'); // 'idle' | 'streaming' | 'done'
-  const [streamText, setStreamText] = useState(SCENARIOS[0].response);
-  const [showThinking, setShowThinking] = useState(false);
-  const [diffChoice, setDiffChoice] = useState(''); // '' | 'accepted' | 'skipped'
-  const timerRef = useRef(null);
+  const [running, setRunning] = useState(!prefersReducedMotion);
+  const [phase, setPhase] = useState(prefersReducedMotion ? 'done' : 'thinking');
+  const [streamText, setStreamText] = useState(
+    prefersReducedMotion ? SCENARIOS[0].response : ''
+  );
+  const [showThinking, setShowThinking] = useState(true);
+  const [diffChoice, setDiffChoice] = useState('');
+
+  const streamIntervalRef = useRef(null);
+  const phaseTimeoutRef = useRef(null);
+  const cycleTimeoutRef = useRef(null);
+  const mountedRef = useRef(true);
 
   const activeScenario = SCENARIOS.find((s) => s.id === selectedId) || SCENARIOS[0];
 
-  useEffect(() => () => clearInterval(timerRef.current), []);
+  const clearAllTimers = useCallback(() => {
+    clearInterval(streamIntervalRef.current);
+    clearTimeout(phaseTimeoutRef.current);
+    clearTimeout(cycleTimeoutRef.current);
+  }, []);
 
-  const runSimulation = (scenarioObj, promptOverride) => {
-    clearInterval(timerRef.current);
-    setSelectedId(scenarioObj.id);
-    if (typeof promptOverride === 'string') {
-      setCustomInput(promptOverride);
-    } else {
-      setCustomInput(scenarioObj.prompt);
-    }
-    setDiffChoice('');
-    setShowThinking(false);
-    setStreamText('');
-    setRunning(true);
-    setPhase('streaming');
+  const startScenarioPlay = useCallback(
+    (scenarioObj, promptOverride, restDelayMs = 4600) => {
+      clearAllTimers();
+      setSelectedId(scenarioObj.id);
+      setCustomInput(
+        typeof promptOverride === 'string' ? promptOverride : scenarioObj.prompt
+      );
+      setDiffChoice('');
 
-    const words = scenarioObj.response.split(' ');
-    let idx = 0;
-    timerRef.current = setInterval(() => {
-      idx += 3;
-      if (idx >= words.length) {
+      if (prefersReducedMotion) {
+        setShowThinking(true);
         setStreamText(scenarioObj.response);
         setRunning(false);
         setPhase('done');
-        clearInterval(timerRef.current);
-      } else {
-        setStreamText(words.slice(0, idx).join(' '));
+        return;
       }
-    }, 35);
-  };
+
+      setShowThinking(true);
+      setStreamText('');
+      setRunning(true);
+      setPhase('thinking');
+
+      phaseTimeoutRef.current = setTimeout(() => {
+        if (!mountedRef.current) return;
+        setPhase('streaming');
+
+        const words = scenarioObj.response.split(' ');
+        let idx = 0;
+
+        streamIntervalRef.current = setInterval(() => {
+          if (!mountedRef.current) return;
+          idx += 1;
+          if (idx >= words.length) {
+            clearInterval(streamIntervalRef.current);
+            setStreamText(scenarioObj.response);
+            setRunning(false);
+            setPhase('done');
+
+            if (scenarioObj.diff) {
+              phaseTimeoutRef.current = setTimeout(() => {
+                if (mountedRef.current) setDiffChoice('accepted');
+              }, 1100);
+            }
+
+            cycleTimeoutRef.current = setTimeout(() => {
+              if (!mountedRef.current) return;
+              const currentIdx = SCENARIOS.findIndex((s) => s.id === scenarioObj.id);
+              const nextScenario = SCENARIOS[(currentIdx + 1) % SCENARIOS.length];
+              startScenarioPlay(nextScenario, null, 4600);
+            }, restDelayMs);
+          } else {
+            setStreamText(words.slice(0, idx).join(' '));
+          }
+        }, 95);
+      }, 1550);
+    },
+    [clearAllTimers, prefersReducedMotion]
+  );
+
+  useEffect(() => {
+    mountedRef.current = true;
+    startScenarioPlay(SCENARIOS[0], null, 4600);
+    return () => {
+      mountedRef.current = false;
+      clearAllTimers();
+    };
+  }, [clearAllTimers, startScenarioPlay]);
 
   const handleSubmitDemo = (e) => {
     e.preventDefault();
     const cleaned = customInput.trim();
     if (!cleaned) return;
-    runSimulation(activeScenario, cleaned);
+    startScenarioPlay(activeScenario, cleaned, 6500);
   };
 
   return (
     <section id="demo" className="demo-section">
       <div className="container">
-        <div className="section-head demo-head">
-          <div className="section-head-row">
-            <div>
-              <p className="eyebrow">Demo Interaktif</p>
-              <h2>Coba alur kerja Lontar sebelum memasang atau membuka Web.</h2>
-            </div>
-            <a
-              href={WEB_APP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-primary"
-            >
-              Buka Lontar Web
-            </a>
-          </div>
-        </div>
+        <motion.div
+          className="section-head demo-head"
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <p className="eyebrow">Simulasi Otomatis</p>
+          <h2>Alur kerja Lontar berjalan langkah demi langkah.</h2>
+        </motion.div>
 
-        <div className="demo-shell">
-          <div className="demo-presets" role="group" aria-label="Contoh skenario interaktif">
-            {SCENARIOS.map((sc) => (
-              <button
-                key={sc.id}
-                type="button"
-                className="cmd-pill"
-                aria-pressed={selectedId === sc.id}
-                onClick={() => runSimulation(sc)}
-              >
-                {sc.label}
-              </button>
-            ))}
+        <motion.div
+          className="demo-shell"
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <div className="demo-top-bar">
+            <div className="demo-presets" role="group" aria-label="Contoh skenario interaktif">
+              {SCENARIOS.map((sc) => (
+                <button
+                  key={sc.id}
+                  type="button"
+                  className="cmd-pill"
+                  aria-pressed={selectedId === sc.id}
+                  onClick={() => startScenarioPlay(sc, null, 6500)}
+                >
+                  {sc.label}
+                </button>
+              ))}
+            </div>
+            <span className="demo-auto-status mono">
+              {phase === 'thinking'
+                ? 'Menalar...'
+                : phase === 'streaming'
+                  ? 'Mengalir...'
+                  : 'Auto-putar pelan'}
+            </span>
           </div>
 
           <form className="demo-prompt-bar" onSubmit={handleSubmitDemo}>
@@ -146,67 +204,97 @@ export default function InteractiveDemoSection() {
               placeholder="Ketik perintah atau pilih skenario di atas..."
             />
             <button type="submit" className="btn btn-primary demo-run-btn" disabled={running}>
-              {running ? 'Memproses...' : 'Jalankan'}
+              {running ? 'Berjalan...' : 'Ulangi'}
             </button>
           </form>
 
-          <div className="demo-output-card" aria-live="polite">
-            <div className="demo-output-meta">
-              <span className="demo-badge">{activeScenario.mode}</span>
-              <span className="demo-provider mono-text">{activeScenario.provider}</span>
-              {activeScenario.failover && (
-                <span className="demo-failover">{activeScenario.failover}</span>
-              )}
-            </div>
-
-            <button
-              type="button"
-              className="demo-thinking-toggle"
-              aria-expanded={showThinking}
-              onClick={() => setShowThinking((v) => !v)}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeScenario.id}
+              className="demo-output-card"
+              aria-live="polite"
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
+              transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
             >
-              {showThinking ? 'Sembunyikan Proses Berpikir ▾' : 'Lihat Proses Berpikir ▸'}
-            </button>
-
-            {showThinking && (
-              <p className="demo-thinking-box">{activeScenario.thinking}</p>
-            )}
-
-            <pre className="demo-stream-body">
-              {streamText}
-              {phase === 'streaming' && <span className="demo-cursor" aria-hidden="true" />}
-            </pre>
-
-            {phase === 'done' && activeScenario.diff && (
-              <div className="demo-hitl-diff">
-                <div className="demo-hitl-head">
-                  <span className="mono-text">HITL Konfirmasi: {activeScenario.diff.file}</span>
-                  <div className="demo-hitl-actions">
-                    <button
-                      type="button"
-                      className={`btn btn-ghost ${diffChoice === 'accepted' ? 'demo-btn-active' : ''}`}
-                      onClick={() => setDiffChoice('accepted')}
-                    >
-                      {diffChoice === 'accepted' ? 'Disetujui' : 'Setujui Diff'}
-                    </button>
-                    <button
-                      type="button"
-                      className="btn btn-ghost"
-                      onClick={() => setDiffChoice('skipped')}
-                    >
-                      {diffChoice === 'skipped' ? 'Dilewati' : 'Lewati'}
-                    </button>
-                  </div>
-                </div>
-                <pre className="demo-diff-code">
-                  <span className="diff-del">{activeScenario.diff.removed}</span>
-                  {'\n'}
-                  <span className="diff-add">{activeScenario.diff.added}</span>
-                </pre>
+              <div className="demo-output-meta">
+                <span className="demo-badge">{activeScenario.mode}</span>
+                <span className="demo-provider mono-text">{activeScenario.provider}</span>
+                {activeScenario.failover && (
+                  <span className="demo-failover">{activeScenario.failover}</span>
+                )}
               </div>
-            )}
-          </div>
-        </div>
+
+              <button
+                type="button"
+                className="demo-thinking-toggle"
+                aria-expanded={showThinking}
+                onClick={() => setShowThinking((v) => !v)}
+              >
+                {showThinking ? 'Sembunyikan Proses Berpikir ▾' : 'Lihat Proses Berpikir ▸'}
+              </button>
+
+              <AnimatePresence initial={false}>
+                {showThinking && (
+                  <motion.p
+                    className="demo-thinking-box"
+                    initial={prefersReducedMotion ? false : { opacity: 0, y: -4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={prefersReducedMotion ? undefined : { opacity: 0, y: -4 }}
+                    transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    {activeScenario.thinking}
+                  </motion.p>
+                )}
+              </AnimatePresence>
+
+              <pre className="demo-stream-body">
+                {phase === 'thinking' && !streamText
+                  ? 'Membaca konteks dan memilih penyedia terbaik...'
+                  : streamText}
+                {phase !== 'done' && <span className="demo-cursor" aria-hidden="true" />}
+              </pre>
+
+              <AnimatePresence>
+                {phase === 'done' && activeScenario.diff && (
+                  <motion.div
+                    className="demo-hitl-diff"
+                    initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={prefersReducedMotion ? undefined : { opacity: 0 }}
+                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    <div className="demo-hitl-head">
+                      <span className="mono-text">HITL Konfirmasi: {activeScenario.diff.file}</span>
+                      <div className="demo-hitl-actions">
+                        <button
+                          type="button"
+                          className={`btn btn-ghost ${diffChoice === 'accepted' ? 'demo-btn-active' : ''}`}
+                          onClick={() => setDiffChoice('accepted')}
+                        >
+                          {diffChoice === 'accepted' ? 'Disetujui' : 'Setujui Diff'}
+                        </button>
+                        <button
+                          type="button"
+                          className={`btn btn-ghost ${diffChoice === 'skipped' ? 'demo-btn-active' : ''}`}
+                          onClick={() => setDiffChoice('skipped')}
+                        >
+                          {diffChoice === 'skipped' ? 'Dilewati' : 'Lewati'}
+                        </button>
+                      </div>
+                    </div>
+                    <pre className="demo-diff-code">
+                      <span className="diff-del">{activeScenario.diff.removed}</span>
+                      {'\n'}
+                      <span className="diff-add">{activeScenario.diff.added}</span>
+                    </pre>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </motion.div>
+          </AnimatePresence>
+        </motion.div>
       </div>
     </section>
   );

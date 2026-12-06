@@ -19,18 +19,35 @@ export default function CommandReference({ onCopyCommand }) {
     <>
       <section id="perintah" className="band">
         <div className="container">
-          <div className="band-head">
+          <motion.div
+            className="band-head"
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          >
             <div>
               <h2>Referensi Perintah Harian</h2>
               <p className="band-lead">
                 Perintah terminal dan slash command di dalam TUI yang siap disalin langsung.
               </p>
             </div>
-          </div>
+          </motion.div>
 
           <div className="synopsis-list">
-            {CLI_REFERENCES.map((item) => (
-              <div key={item.cmd} className="synopsis-row">
+            {CLI_REFERENCES.map((item, idx) => (
+              <motion.div
+                key={item.cmd}
+                className="synopsis-row"
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.44,
+                  delay: Math.min(idx * 0.04, 0.24),
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+              >
                 <code className="synopsis-cmd">{item.cmd}</code>
                 <span className="synopsis-desc">{item.desc}</span>
                 <motion.button
@@ -41,7 +58,7 @@ export default function CommandReference({ onCopyCommand }) {
                 >
                   {copiedCmd === item.cmd ? 'Tersalin' : 'Salin'}
                 </motion.button>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
@@ -49,14 +66,20 @@ export default function CommandReference({ onCopyCommand }) {
 
       <section className="band band-tinted" aria-labelledby="faq-heading">
         <div className="container">
-          <div className="band-head">
+          <motion.div
+            className="band-head"
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          >
             <div>
               <h2 id="faq-heading">Pertanyaan Teknis</h2>
               <p className="band-lead">
                 Hal praktis seputar runtime, provider API kustom, dan arsitektur halaman ini.
               </p>
             </div>
-          </div>
+          </motion.div>
 
           <div className="faq-list">
             {FAQ_ITEMS.map((item, idx) => {
@@ -70,17 +93,23 @@ export default function CommandReference({ onCopyCommand }) {
                     onClick={() => setOpenFaqIdx(isOpen ? -1 : idx)}
                   >
                     <span>{item.q}</span>
-                    <span className="mono" aria-hidden="true">
+                    <motion.span
+                      className="mono"
+                      aria-hidden="true"
+                      animate={{ rotate: isOpen ? 180 : 0 }}
+                      transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                    >
                       {isOpen ? '−' : '+'}
-                    </span>
+                    </motion.span>
                   </button>
                   <AnimatePresence initial={false}>
                     {isOpen && (
                       <motion.div
-                        initial={prefersReducedMotion ? false : { opacity: 0, y: -4 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={prefersReducedMotion ? undefined : { opacity: 0, y: -4 }}
-                        transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                        style={{ overflow: 'hidden' }}
+                        initial={prefersReducedMotion ? false : { opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: 'auto' }}
+                        exit={prefersReducedMotion ? undefined : { opacity: 0, height: 0 }}
+                        transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
                       >
                         <p className="faq-answer">{item.a}</p>
                       </motion.div>

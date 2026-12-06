@@ -31,7 +31,7 @@ export default function HorizontalShowcaseSection() {
           start: 'top top',
           end: () => `+=${Math.max(480, getScrollAmount())}`,
           pin: true,
-          scrub: 0.75,
+          scrub: 1.2,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
             if (progressBarRef.current) {
