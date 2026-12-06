@@ -1,16 +1,37 @@
 import { RELEASES_PAGE, REPO_PAGE } from '../data/lontar';
 
-export default function Footer() {
+export default function Footer({ onOpenLegal }) {
   return (
     <footer className="site-footer">
       <div className="container footer-grid">
         <div>
-          <p className="footer-title">Lontar CLI</p>
+          <p className="footer-title">Lontar CLI · Ekosistem Terbuka GPL-3.0</p>
           <p className="footer-meta">
-            Produk Proyek 2 D4 Teknik Informatika, ULBI Bandung 2026. Pengembang: Ahmad Zakky Nurfauzan (NIM 714250028).
+            Produk Proyek 2 D4 Teknik Informatika, ULBI Bandung 2026. Pengembang: Ahmad Zakky Nurfauzan (NIM 714250028). Tanpa cookie pelacak &amp; tanpa server akun.
           </p>
         </div>
-        <nav className="footer-links" aria-label="Tautan proyek">
+        <nav className="footer-links" aria-label="Tautan proyek dan legal">
+          <button
+            type="button"
+            className="footer-link footer-link-btn"
+            onClick={() => onOpenLegal('privacy')}
+          >
+            Kebijakan Privasi
+          </button>
+          <button
+            type="button"
+            className="footer-link footer-link-btn"
+            onClick={() => onOpenLegal('terms')}
+          >
+            Ketentuan Layanan
+          </button>
+          <button
+            type="button"
+            className="footer-link footer-link-btn"
+            onClick={() => onOpenLegal('details')}
+          >
+            Pengembang &amp; Hapus Data
+          </button>
           <a
             href={REPO_PAGE}
             target="_blank"
@@ -26,22 +47,6 @@ export default function Footer() {
             className="footer-link"
           >
             Rilis Resmi
-          </a>
-          <a
-            href="https://www.rust-lang.org/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="footer-link"
-          >
-            Rust
-          </a>
-          <a
-            href="https://croot.js.org/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="footer-link"
-          >
-            CrootJS
           </a>
         </nav>
       </div>

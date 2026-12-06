@@ -1,16 +1,19 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import { Globals as SpringGlobals } from '@react-spring/web';
 import Navbar from './components/Navbar';
 import HeroStage from './components/HeroStage';
-import ReleaseSection from './components/ReleaseSection';
 import ArchitectureSection from './components/ArchitectureSection';
+import HorizontalShowcaseSection from './components/HorizontalShowcaseSection';
 import ComparisonSection from './components/ComparisonSection';
+import ReleaseSection from './components/ReleaseSection';
 import CommandReference from './components/CommandReference';
 import Footer from './components/Footer';
 import { API_LATEST_RELEASE } from './data/lontar';
 import { crootGetJSON, crootIsMobile, crootToast } from './lib/croot';
 import { detectUserOS } from './lib/platform';
+
+const LegalModal = lazy(() => import('./components/LegalModal'));
 
 const INITIAL_RELEASE = {
   status: 'loading',
@@ -24,6 +27,7 @@ export default function App() {
   const [userOS, setUserOS] = useState(() => detectUserOS(false));
   const [releaseState, setReleaseState] = useState(INITIAL_RELEASE);
   const [liveNotice, setLiveNotice] = useState('');
+  const [legalModal, setLegalModal] = useState({ open: false, tab: 'privacy' });
 
   // Sync @react-spring/web global reduced motion preference
   useEffect(() => {
@@ -96,31 +100,42 @@ export default function App() {
   }, [fetchRelease]);
 
   const matchedAsset = useMemo(() => {
-    if (!releaseState.assets.length || !userOS.assetName) return null;
-    return (
-      releaseState.assets.find(
-        (asset) => asset.name.toLowerCase() === userOS.assetName.toLowerCase()
-      ) || null
-    );
-  }, [releaseState.assets, userOS.assetName]);
+    if (!userOS.assetName || !releaseState.assets.length) return null;
+    return releaseState.assets.find((a) => a.name === userOS.assetName) || null;
+  }, [userOS.assetName, releaseState.assets]);
 
-  const handleCopyCommand = useCallback(async (text, noticeText) => {
+  const handleCopyCommand = useCallback(async (text, successLabel) => {
     try {
       await navigator.clipboard.writeText(text);
-      setLiveNotice(noticeText);
-      await crootToast(noticeText, 'success');
+      setLiveNotice(successLabel);
+      await crootToast(successLabel, 'success');
       return true;
     } catch {
-      setLiveNotice('Gagal menyalin ke clipboard.');
-      await crootToast('Gagal menyalin ke clipboard', 'error');
-      return false;
+      try {
+        const helper = document.createElement('textarea');
+        helper.value = text;
+        helper.setAttribute('readonly', '');
+        helper.style.position = 'fixed';
+        helper.style.opacity = '0';
+        document.body.appendChild(helper);
+        helper.select();
+        document.execCommand('copy');
+        document.body.removeChild(helper);
+        setLiveNotice(successLabel);
+        await crootToast(successLabel, 'success');
+        return true;
+      } catch {
+        setLiveNotice('Gagal menyalin otomatis. Salin perintah secara manual.');
+        await crootToast('Salin perintah secara manual dari kotak kode.', 'error');
+        return false;
+      }
     }
   }, []);
 
   return (
     <MotionConfig reducedMotion="user">
       <a href="#main-content" className="skip-link">
-        Langsung ke konten utama
+        Lewati navigasi menuju konten utama
       </a>
 
       <div className="sr-only" aria-live="polite">
@@ -136,17 +151,31 @@ export default function App() {
           matchedAsset={matchedAsset}
           onCopyCommand={handleCopyCommand}
         />
+
+        <ArchitectureSection />
+
+        <HorizontalShowcaseSection />
+
+        <ComparisonSection />
+
         <ReleaseSection
           releaseState={releaseState}
           onRetryFetch={fetchRelease}
           onCopyCommand={handleCopyCommand}
         />
-        <ArchitectureSection />
-        <ComparisonSection />
+
         <CommandReference onCopyCommand={handleCopyCommand} />
       </main>
 
-      <Footer />
+      <Footer onOpenLegal={(tab) => setLegalModal({ open: true, tab: tab || 'privacy' })} />
+
+      <Suspense fallback={null}>
+        <LegalModal
+          open={legalModal.open}
+          initialTab={legalModal.tab}
+          onClose={() => setLegalModal((prev) => ({ ...prev, open: false }))}
+        />
+      </Suspense>
     </MotionConfig>
   );
 }

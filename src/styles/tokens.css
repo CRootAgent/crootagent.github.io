@@ -1,36 +1,37 @@
-/*! hallmark: custom | antislop: during | ground: dark-espresso | ink: lontar-parchment | accent: palm-ochre | palette: synced with crootagent TUI */
+/*! hallmark: custom | antislop: during | ground: carbon-ash | ink: crisp-cream | accent: coral-sand | palette: synced across ecosystem */
 
 :root {
-  /* Surfaces (matched to crootagent/src/tui/mod.rs) */
-  --color-paper: #14110F;       /* BG_CANVAS rgb(20, 17, 15) */
-  --color-paper-2: #1E1A16;     /* BG_CARD rgb(30, 26, 22) */
-  --color-paper-3: #29231D;     /* elevated warm cocoa surface */
-  --color-paper-code: #0F0C0A;  /* deep walnut inset */
+  /* Surfaces: Neutral Carbon Ash (no brown or green cast) */
+  --color-paper: #111215;         /* BG_CANVAS rgb(17, 18, 21) */
+  --color-paper-2: #181A1F;       /* BG_CARD rgb(24, 26, 31) */
+  --color-paper-3: #22252C;       /* elevated charcoal surface */
+  --color-paper-code: #0B0C0E;    /* deep obsidian code inset */
 
-  /* Ink */
-  --color-ink: #F5EEDB;         /* TEXT_PRIMARY rgb(245, 238, 219) */
-  --color-ink-2: #CFC5B4;       /* warm parchment secondary text */
-  --color-muted: #A39787;       /* taupe muted text (>= 5.4:1 on paper-2) */
+  /* Ink: Clean Cream & Cool Neutral Slate */
+  --color-ink: #F5F3EE;           /* TEXT_PRIMARY rgb(245, 243, 238) - 16.89:1 on paper */
+  --color-ink-2: #C9CBD1;         /* secondary ink - 10.73:1 on paper-2 */
+  --color-muted: #9AA0AC;         /* muted label ink - 6.63:1 on paper-2 */
 
   /* Borders & Interactive Controls */
-  --color-rule: #423930;        /* BORDER_SUBTLE rgb(66, 57, 48) */
-  --color-control-border: #8A704A; /* BORDER_MODAL rgb(138, 112, 74) */
+  --color-rule: #2C3039;          /* BORDER_SUBTLE rgb(44, 48, 57) */
+  --color-control-border: #4D5361;/* interactive frame */
 
-  /* Accent: Lontar Palm-Ochre & Amber Alert */
-  --color-accent: #E2BC76;      /* CLI header/palm gold rgb(226, 188, 118) */
-  --color-accent-hover: #EDD095;
-  --color-accent-ink: #14110F;
-  --color-accent-wash: #2E2314;
-  --color-amber: #F59E0B;       /* ACCENT_ORANGE rgb(245, 158, 11) */
+  /* Accent: Soft Coral Sand & Warm Cream */
+  --color-accent: #F2917B;        /* primary coral - 7.55:1 on paper-2, dark ink 8.13:1 on accent */
+  --color-accent-hover: #F9AA97;
+  --color-accent-ink: #111215;
+  --color-accent-wash: #261B1A;
+  --color-amber: #E5C79C;         /* sand-cream secondary highlight - 10.76:1 */
   --color-danger: #F87171;
-  --color-danger-wash: #2D1816;
+  --color-danger-border: #7F3D39;
+  --color-danger-wash: #291618;
 
-  /* Semantic CLI Mode Indicators (functional status only) */
+  /* Functional CLI Mode Badges */
   --color-build: #38BDF8;
   --color-plan: #FBBF24;
   --color-study: #4ADE80;
 
-  /* Typography */
+  /* Self-hosted Font Stacks */
   --font-display: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-body: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;

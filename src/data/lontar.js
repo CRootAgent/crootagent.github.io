@@ -243,6 +243,51 @@ export const FAQ_ITEMS = [
   },
 ];
 
+export const HORIZONTAL_WORKFLOW_CARDS = [
+  {
+    step: '01',
+    tag: 'CLI & Terminal',
+    title: 'Tool Lokal dengan HITL Diff Guard',
+    body: 'Menyunting berkas secara bedah lewat edit_file multi-hunk, memindai repositori lewat repo_outline & grep_search yang menghormati .gitignore, serta meninjau diff sebelum menulis ke disk.',
+    metric: '12+ tool · /undo snapshot',
+  },
+  {
+    step: '02',
+    tag: 'Keandalan',
+    title: 'Auto-Failover & SSE Streaming',
+    body: 'Jawaban mengalir token demi token dengan pemisahan otomatis blok <think>. Jika provider terkena limit 429 atau kuota habis, permintaan pindah mulus ke penyedia cadangan.',
+    metric: '10 provider + endpoint kustom',
+  },
+  {
+    step: '03',
+    tag: 'Dokumen Lokal',
+    title: 'Pembaca .docx, PDF & Grounding SQLite',
+    body: 'CLI mengindeks PDF, kode, dan DOCX langsung ke SQLite BM25. Di Web, file .docx dibaca murni oleh browser memakai DecompressionStream tanpa mengirim file mentah ke server perantara.',
+    metric: 'Zero proxy server',
+  },
+  {
+    step: '04',
+    tag: 'Sinkronisasi',
+    title: 'Brankas Offline lontar1. Ber-PIN',
+    body: 'Kunci API dan custom endpoint dienkripsi PBKDF2-HMAC-SHA256 (210.000 iterasi) + AES-256-GCM sehingga aman dipindahkan dari CLI ke Web maupun Android tanpa perlu login akun cloud.',
+    metric: 'Enkripsi end-to-end lokal',
+  },
+  {
+    step: '05',
+    tag: 'Web Direct',
+    title: 'Ruang Kerja Browser Tanpa Server',
+    body: 'Berjalan sebagai aplikasi statis React + Vite + CrootJS. Mendukung /models live discovery, peringkasan /compact, 12 bahasa, serta konfirmasi pemakaian token untuk lampiran > 16.000 karakter.',
+    metric: '12 bahasa · mode Build/Plan/Study',
+  },
+  {
+    step: '06',
+    tag: 'Mobile Native',
+    title: 'Android Impor-Saja Berbasis OkHttp',
+    body: 'Membuka akses API di ponsel lewat impor paket lontar1. menuju EncryptedSharedPreferences, mendukung DeepSeek & URL HTTP lokal bebas CORS, PDF visual, dan multi-sesi.',
+    metric: 'Android minSdk 26 · Jetpack ViewBinding',
+  },
+];
+
 export const FALLBACK_ASSETS = [
   {
     osLabel: 'Linux (x86_64)',

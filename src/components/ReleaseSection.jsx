@@ -166,39 +166,59 @@ export default function ReleaseSection({ releaseState, onRetryFetch, onCopyComma
                 </tr>
               </thead>
               <tbody>
-                {rows.map((row) => (
-                  <tr key={row.name}>
-                    <td>
-                      <strong>{row.osLabel}</strong>
-                    </td>
-                    <td>
-                      <code className="asset-name">{row.name}</code>
-                    </td>
-                    <td className="tabular">{formatBytes(row.size)}</td>
-                    <td>
-                      {row.shaUrl ? (
-                        <a
-                          href={row.shaUrl}
-                          className="footer-link checksum-badge"
-                          download
-                        >
-                          SHA256
-                        </a>
-                      ) : (
-                        <span className="checksum-badge">Di halaman rilis</span>
-                      )}
-                    </td>
-                    <td>
-                      <a
-                        href={row.downloadUrl}
-                        className="btn btn-ghost"
-                        download={Boolean(row.shaUrl)}
-                      >
-                        Unduh
-                      </a>
-                    </td>
-                  </tr>
-                ))}
+                {releaseState.status === 'loading'
+                  ? Array.from({ length: 4 }, (_, idx) => (
+                      <tr key={`skeleton-${idx}`} className="skeleton-row" aria-hidden="true">
+                        <td>
+                          <span className="skeleton-bar skeleton-w-md" />
+                        </td>
+                        <td>
+                          <span className="skeleton-bar skeleton-w-lg" />
+                        </td>
+                        <td>
+                          <span className="skeleton-bar skeleton-w-sm" />
+                        </td>
+                        <td>
+                          <span className="skeleton-bar skeleton-w-sm" />
+                        </td>
+                        <td>
+                          <span className="skeleton-bar skeleton-w-sm" />
+                        </td>
+                      </tr>
+                    ))
+                  : rows.map((row) => (
+                      <tr key={row.name}>
+                        <td>
+                          <strong>{row.osLabel}</strong>
+                        </td>
+                        <td>
+                          <code className="asset-name">{row.name}</code>
+                        </td>
+                        <td className="tabular">{formatBytes(row.size)}</td>
+                        <td>
+                          {row.shaUrl ? (
+                            <a
+                              href={row.shaUrl}
+                              className="footer-link checksum-badge"
+                              download
+                            >
+                              SHA256
+                            </a>
+                          ) : (
+                            <span className="checksum-badge">Di halaman rilis</span>
+                          )}
+                        </td>
+                        <td>
+                          <a
+                            href={row.downloadUrl}
+                            className="btn btn-ghost"
+                            download={Boolean(row.shaUrl)}
+                          >
+                            Unduh
+                          </a>
+                        </td>
+                      </tr>
+                    ))}
               </tbody>
             </table>
           </div>

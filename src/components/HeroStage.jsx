@@ -1,9 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { animate, stagger } from 'animejs';
 import { animated, useSpring } from '@react-spring/web';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { LONTAR_ASCII_ROWS, TUI_MODES } from '../data/lontar';
 import { formatBytes } from '../lib/platform';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const QUICK_COMMANDS = {
   unix: 'curl -fsSL https://crootagent.github.io/install.sh | bash',
@@ -16,6 +20,58 @@ export default function HeroStage({ userOS, release, matchedAsset, onCopyCommand
   const [activeModeId, setActiveModeId] = useState('build');
   const prefersReducedMotion = useReducedMotion();
   const asciiRef = useRef(null);
+  const heroRef = useRef(null);
+  const copyWrapRef = useRef(null);
+  const specimenWrapRef = useRef(null);
+  const backdropBandRef = useRef(null);
+
+  // GSAP ScrollTrigger compositor-only parallax on desktop hero
+  useEffect(() => {
+    const hero = heroRef.current;
+    if (!hero) return;
+    const mm = gsap.matchMedia();
+
+    mm.add('(min-width: 1021px) and (prefers-reduced-motion: no-preference)', () => {
+      if (copyWrapRef.current) {
+        gsap.to(copyWrapRef.current, {
+          y: -28,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: hero,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.65,
+          },
+        });
+      }
+      if (specimenWrapRef.current) {
+        gsap.to(specimenWrapRef.current, {
+          y: 38,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: hero,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.65,
+          },
+        });
+      }
+      if (backdropBandRef.current) {
+        gsap.to(backdropBandRef.current, {
+          yPercent: 22,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: hero,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.8,
+          },
+        });
+      }
+    });
+
+    return () => mm.revert();
+  }, []);
 
   // Sync initial shell snippet once OS detection resolves on Windows
   useEffect(() => {
@@ -82,9 +138,10 @@ export default function HeroStage({ userOS, release, matchedAsset, onCopyCommand
   };
 
   return (
-    <section id="top" className="hero-section">
+    <section id="top" ref={heroRef} className="hero-section">
+      <div ref={backdropBandRef} className="hero-parallax-layer" aria-hidden="true" />
       <div className="container hero-grid">
-        <div className="hero-copy">
+        <div ref={copyWrapRef} className="hero-copy">
           <h1>Agen terminal Rust untuk kode dan dokumen lokal.</h1>
 
           <p className="hero-subtitle">
@@ -150,6 +207,7 @@ export default function HeroStage({ userOS, release, matchedAsset, onCopyCommand
           </div>
         </div>
 
+        <div ref={specimenWrapRef} className="hero-specimen-wrap">
         <animated.aside
           className="tui-specimen"
           aria-label="Pratinjau interaktif tiga mode TUI Lontar"
@@ -265,6 +323,7 @@ export default function HeroStage({ userOS, release, matchedAsset, onCopyCommand
             <span>Ctrl+X m pilih model</span>
           </div>
         </animated.aside>
+        </div>
       </div>
     </section>
   );

@@ -339,8 +339,19 @@ kbd,
 
 /* Hero Split Stage */
 .hero-section {
+  position: relative;
+  overflow: hidden;
   padding-block: clamp(1.75rem, 3.8vw, 3.15rem) clamp(2rem, 4vw, 3.25rem);
   border-bottom: 1px solid var(--color-rule);
+}
+
+.hero-parallax-layer {
+  position: absolute;
+  inset: -12% -10% auto;
+  height: 75%;
+  pointer-events: none;
+  background: radial-gradient(62% 60% at 78% 28%, rgba(242, 145, 123, 0.08), transparent 72%);
+  will-change: transform;
 }
 
 .hero-grid {
@@ -693,6 +704,40 @@ kbd,
   gap: 1rem;
 }
 
+.pin-badge {
+  align-self: flex-start;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-control-border);
+  background-color: var(--color-accent-wash);
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+.pin-step-dots {
+  display: flex;
+  gap: 0.45rem;
+  margin-top: 0.35rem;
+}
+
+.pin-step-pill {
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-rule);
+  background-color: var(--color-paper-2);
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  transition: border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+
+.pin-step-pill.active {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent-wash);
+  color: var(--color-accent);
+}
+
 .pipeline-steps {
   display: flex;
   flex-direction: column;
@@ -703,9 +748,15 @@ kbd,
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr);
   gap: 0.9rem;
-  padding-block: 1rem;
+  padding-block: 1.35rem;
+  padding-inline: 0.5rem;
   border-bottom: 1px solid var(--color-rule);
   align-items: start;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+
+.pipeline-step.is-active {
+  background-color: rgba(242, 145, 123, 0.04);
 }
 
 .step-idx {
@@ -1249,7 +1300,7 @@ kbd,
   }
 }
 
-/* Align CrootJS runtime toast styling with Lontar brown theme */
+/* Align CrootJS runtime toast styling with Carbon Ash theme */
 #crootjs-toast-container {
   top: auto;
   bottom: 1.25rem;
@@ -1271,4 +1322,243 @@ kbd,
 #crootjs-toast-container .crootjs-toast-error {
   background-color: var(--color-danger-wash);
   border-color: var(--color-danger);
+}
+
+/* Horizontal Scroll Showcase */
+.hscroll-section {
+  background-color: var(--color-paper-2);
+  overflow: hidden;
+}
+
+.hscroll-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+  flex-wrap: wrap;
+}
+
+.hscroll-nav-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mono-counter {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-amber);
+  margin-right: 0.35rem;
+}
+
+.hscroll-viewport {
+  width: 100%;
+  overflow: hidden;
+  padding-inline: max(var(--gutter), calc((100vw - var(--container-max)) / 2 + var(--gutter)));
+}
+
+.hscroll-track {
+  display: flex;
+  gap: 1.15rem;
+  width: max-content;
+  will-change: transform;
+}
+
+.hscroll-card {
+  width: min(370px, 82vw);
+  flex-shrink: 0;
+  padding: 1.35rem;
+  background-color: var(--color-paper);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: border-color var(--dur-micro) var(--ease-out);
+}
+
+.hscroll-card.is-focused {
+  border-color: var(--color-accent);
+}
+
+.hscroll-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.hscroll-tag {
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-accent-wash);
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+.hscroll-card h3 {
+  font-size: 1.1rem;
+}
+
+.hscroll-card p {
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+  flex: 1;
+}
+
+.hscroll-metric {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-amber);
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--color-rule);
+}
+
+.hscroll-progress-track {
+  margin-top: 1.5rem;
+  height: 3px;
+  width: 100%;
+  background-color: var(--color-rule);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.hscroll-progress-fill {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(0.16);
+  background-color: var(--color-accent);
+}
+
+@media (max-width: 1020px), (prefers-reduced-motion: reduce) {
+  .hscroll-viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 0.5rem;
+  }
+
+  .hscroll-card {
+    scroll-snap-align: start;
+  }
+}
+
+/* Skeleton Loading Rows */
+.skeleton-bar {
+  display: inline-block;
+  height: 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-paper-3);
+  animation: lontarSkeletonFade 1.2s ease-in-out infinite;
+}
+
+.skeleton-w-sm { width: 64px; }
+.skeleton-w-md { width: 120px; }
+.skeleton-w-lg { width: 210px; }
+
+@keyframes lontarSkeletonFade {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.9; }
+}
+
+/* Legal Modal & Footer Button */
+.footer-link-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+.legal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  background-color: rgba(11, 12, 14, 0.84);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.legal-modal {
+  width: min(100%, 700px);
+  max-height: min(88vh, 760px);
+  background-color: var(--color-paper-2);
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.legal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.2rem;
+  background-color: var(--color-paper);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.legal-header h2 {
+  font-size: 1.05rem;
+}
+
+.legal-tabs {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.65rem 1.2rem;
+  background-color: var(--color-paper);
+  border-bottom: 1px solid var(--color-rule);
+  flex-wrap: wrap;
+}
+
+.legal-tab {
+  min-height: 40px;
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-ink-2);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.legal-tab.active {
+  background-color: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-weight: 600;
+}
+
+.legal-body {
+  padding: 1.2rem;
+  overflow-y: auto;
+}
+
+.legal-prose {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+}
+
+.legal-prose h3 {
+  font-size: 1rem;
+  color: var(--color-accent);
+}
+
+.legal-prose ul {
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.legal-prose a {
+  color: var(--color-accent);
 }

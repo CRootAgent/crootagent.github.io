@@ -5,6 +5,7 @@ import { REPO_PAGE } from '../data/lontar';
 const NAV_ITEMS = [
   { href: '#unduh', label: 'Instalasi' },
   { href: '#arsitektur', label: 'Arsitektur' },
+  { href: '#alur', label: 'Alur' },
   { href: '#versi', label: 'Versi' },
   { href: '#perintah', label: 'Perintah' },
   { href: '#rilis', label: 'Rilis' },
