@@ -17,7 +17,7 @@ export default function CommandReference({ onCopyCommand }) {
 
   return (
     <>
-      <section id="perintah" className="band band-tinted">
+      <section id="perintah" className="band">
         <div className="container">
           <div className="band-head">
             <div>
@@ -47,7 +47,7 @@ export default function CommandReference({ onCopyCommand }) {
         </div>
       </section>
 
-      <section className="band" aria-labelledby="faq-heading">
+      <section className="band band-tinted" aria-labelledby="faq-heading">
         <div className="container">
           <div className="band-head">
             <div>

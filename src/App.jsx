@@ -5,6 +5,7 @@ import Navbar from './components/Navbar';
 import HeroStage from './components/HeroStage';
 import ReleaseSection from './components/ReleaseSection';
 import ArchitectureSection from './components/ArchitectureSection';
+import ComparisonSection from './components/ComparisonSection';
 import CommandReference from './components/CommandReference';
 import Footer from './components/Footer';
 import { API_LATEST_RELEASE } from './data/lontar';
@@ -141,6 +142,7 @@ export default function App() {
           onCopyCommand={handleCopyCommand}
         />
         <ArchitectureSection />
+        <ComparisonSection />
         <CommandReference onCopyCommand={handleCopyCommand} />
       </main>
 

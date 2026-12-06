@@ -17,15 +17,15 @@ export default function ArchitectureSection() {
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const steps = el.querySelectorAll('.pipeline-step');
       gsap.from(steps, {
-        opacity: 0.45,
-        y: 14,
-        duration: 0.45,
-        stagger: 0.08,
+        opacity: 0.92,
+        y: 8,
+        duration: 0.25,
+        stagger: 0.04,
         ease: 'power2.out',
         clearProps: 'opacity,transform',
         scrollTrigger: {
           trigger: el,
-          start: 'top 78%',
+          start: 'top 88%',
           once: true,
         },
       });

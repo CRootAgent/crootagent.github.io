@@ -3,7 +3,8 @@
 
 param (
     [switch]$Yes,
-    [string]$InstallDir = "$env:USERPROFILE\.local\bin"
+    [string]$InstallDir = "$env:USERPROFILE\.local\bin",
+    [string]$Lang = $env:LONTAR_LANG
 )
 
 $ErrorActionPreference = "Stop"
@@ -59,6 +60,39 @@ if ($choice -eq "n") {
 
 Write-Host "Will install Lontar."
 Write-Host ""
+
+if ([string]::IsNullOrWhiteSpace($Lang)) {
+    $Lang = "id"
+    if (-not $Yes -and -not [Console]::IsInputRedirected) {
+        Write-Host "Choose interface & AI language (changeable anytime via /language):" -ForegroundColor White
+        Write-Host "   1. Bahasa Indonesia [id] (default)    7. Portuguese (Português) [pt]" -ForegroundColor Gray
+        Write-Host "   2. English [en]                       8. Russian (Русский) [ru]" -ForegroundColor Gray
+        Write-Host "   3. Chinese (中文) [zh]                 9. Japanese (日本語) [ja]" -ForegroundColor Gray
+        Write-Host "   4. Spanish (Español) [es]            10. French (Français) [fr]" -ForegroundColor Gray
+        Write-Host "   5. Hindi (हिन्दी) [hi]                  11. German (Deutsch) [de]" -ForegroundColor Gray
+        Write-Host "   6. Arabic (العربية) [ar]               12. Korean (한국어) [ko]" -ForegroundColor Gray
+        $langInput = (Read-Host "  Select [1-12 or code, Enter = 1]").Trim().ToLower()
+        $langMap = @{
+            "" = "id"; "1" = "id"; "id" = "id";
+            "2" = "en"; "en" = "en";
+            "3" = "zh"; "zh" = "zh";
+            "4" = "es"; "es" = "es";
+            "5" = "hi"; "hi" = "hi";
+            "6" = "ar"; "ar" = "ar";
+            "7" = "pt"; "pt" = "pt";
+            "8" = "ru"; "ru" = "ru";
+            "9" = "ja"; "ja" = "ja";
+            "10" = "fr"; "fr" = "fr";
+            "11" = "de"; "de" = "de";
+            "12" = "ko"; "ko" = "ko";
+        }
+        if ($langMap.ContainsKey($langInput)) {
+            $Lang = $langMap[$langInput]
+        }
+        Write-Host "  ✔ Language set to $Lang." -ForegroundColor Green
+        Write-Host ""
+    }
+}
 
 # 3. Create target directory
 if (-not (Test-Path $InstallDir)) {
@@ -125,6 +159,7 @@ try {
     }
 
     Render-Bar 90 "Configuring execution environment (90%)" "⠼"
+    try { & $BinaryPath config language $Lang 2>&1 | Out-Null } catch {}
     Start-Sleep -Milliseconds 150
 
     # Add to User PATH if missing
@@ -138,7 +173,7 @@ try {
     Start-Sleep -Milliseconds 150
 
     Write-Host ""
-    Write-Host "  ✔ Installed Lontar successfully to $BinaryPath!" -ForegroundColor Green
+    Write-Host "  ✔ Installed Lontar successfully to $BinaryPath (lang: $Lang)!" -ForegroundColor Green
     Write-Host ""
     Write-Host "Run 'lontar' to launch the TUI directly (Zero-Config AI active)." -ForegroundColor DarkGray
     Write-Host ""

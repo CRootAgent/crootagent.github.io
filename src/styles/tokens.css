@@ -1,29 +1,34 @@
-/*! hallmark: custom | antislop: during | ground: dark | ink: parchment | accent: phosphor-leaf | genre: atmospheric */
+/*! hallmark: custom | antislop: during | ground: dark-espresso | ink: lontar-parchment | accent: palm-ochre | palette: synced with crootagent TUI */
 
 :root {
-  /* Surfaces */
-  --color-paper: #0E110E;
-  --color-paper-2: #151A15;
-  --color-paper-3: #1D241D;
-  --color-paper-code: #0A0D0A;
+  /* Surfaces (matched to crootagent/src/tui/mod.rs) */
+  --color-paper: #14110F;       /* BG_CANVAS rgb(20, 17, 15) */
+  --color-paper-2: #1E1A16;     /* BG_CARD rgb(30, 26, 22) */
+  --color-paper-3: #29231D;     /* elevated warm cocoa surface */
+  --color-paper-code: #0F0C0A;  /* deep walnut inset */
 
   /* Ink */
-  --color-ink: #EFECE4;
-  --color-ink-2: #C6C1B5;
-  --color-muted: #949084;
+  --color-ink: #F5EEDB;         /* TEXT_PRIMARY rgb(245, 238, 219) */
+  --color-ink-2: #CFC5B4;       /* warm parchment secondary text */
+  --color-muted: #A39787;       /* taupe muted text (>= 5.4:1 on paper-2) */
 
-  /* Borders & Interactive Controls (control-border 3.92:1 on paper-2) */
-  --color-rule: #2B332B;
-  --color-control-border: #6E7A6C;
+  /* Borders & Interactive Controls */
+  --color-rule: #423930;        /* BORDER_SUBTLE rgb(66, 57, 48) */
+  --color-control-border: #8A704A; /* BORDER_MODAL rgb(138, 112, 74) */
 
-  /* Accent: Leaf Phosphor & Semantic Warm Prompt */
-  --color-accent: #6EE787;
-  --color-accent-hover: #8BF09F;
-  --color-accent-ink: #0B120C;
-  --color-accent-wash: #162B1C;
-  --color-amber: #E8B86D;
+  /* Accent: Lontar Palm-Ochre & Amber Alert */
+  --color-accent: #E2BC76;      /* CLI header/palm gold rgb(226, 188, 118) */
+  --color-accent-hover: #EDD095;
+  --color-accent-ink: #14110F;
+  --color-accent-wash: #2E2314;
+  --color-amber: #F59E0B;       /* ACCENT_ORANGE rgb(245, 158, 11) */
   --color-danger: #F87171;
-  --color-danger-wash: #2B1618;
+  --color-danger-wash: #2D1816;
+
+  /* Semantic CLI Mode Indicators (functional status only) */
+  --color-build: #38BDF8;
+  --color-plan: #FBBF24;
+  --color-study: #4ADE80;
 
   /* Typography */
   --font-display: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
@@ -49,7 +54,7 @@
   --container-max: 1180px;
   --gutter: clamp(1rem, 3vw, 2rem);
 
-  /* Motion (emil-design-eng & better-motion) */
+  /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-micro: 150ms;
   --dur-ui: 220ms;

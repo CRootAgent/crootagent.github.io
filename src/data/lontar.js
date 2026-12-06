@@ -135,6 +135,10 @@ export const CLI_REFERENCES = [
     desc: 'Hubungkan provider AI bawaan atau endpoint OpenAI-compatible baru.',
   },
   {
+    cmd: '/export-keys & /import-keys',
+    desc: 'Ekspor atau impor paket terenkripsi lontar1. ber-PIN ke Web dan Android.',
+  },
+  {
     cmd: '/models & /guide url',
     desc: 'Sinkronkan daftar model live, pin Recent, atau lihat format Base URL.',
   },
@@ -148,18 +152,94 @@ export const CLI_REFERENCES = [
   },
 ];
 
+export const ECOSYSTEM_PLATFORMS = [
+  {
+    id: 'cli',
+    name: 'Lontar CLI',
+    tag: 'Terminal Rust',
+    audience: 'Pengguna terminal & developer di laptop/desktop.',
+    repoUrl: 'https://github.com/CRootAgent/crootagent',
+    actionLabel: 'Lihat repo CLI',
+  },
+  {
+    id: 'web',
+    name: 'Lontar Web',
+    tag: 'Browser CrootJS',
+    audience: 'Pengguna yang tidak nyaman memakai CLI dan ingin akses langsung dari browser.',
+    repoUrl: 'https://crootagent.github.io/lontar/',
+    actionLabel: 'Buka Web App',
+  },
+  {
+    id: 'android',
+    name: 'Lontar Android',
+    tag: 'Aplikasi Mobile',
+    audience: 'Pengguna yang ingin membuka Lontar kapan saja langsung dari ponsel.',
+    repoUrl: 'https://github.com/CRootAgent/crootagent-mobile',
+    actionLabel: 'Lihat repo Android',
+  },
+];
+
+export const VERSION_COMPARISON_ROWS = [
+  {
+    aspect: 'Peran utama',
+    cli: 'Asisten coding & riset penuh langsung di workspace terminal lokal.',
+    web: 'Ruang chat streaming multi-provider, 12 bahasa & analisis berkas langsung di browser.',
+    android: 'Klien native mobile berfitur lengkap (streaming, mode kerja, lampiran & riwayat sesi) kapan saja dari HP.',
+  },
+  {
+    aspect: 'Pengaturan API key',
+    cli: 'Penuh: /provider, /custom, config.toml, dan ekspor/impor paket lontar1.',
+    web: 'Penuh di browser (localStorage), bisa atur key & ekspor/impor paket lontar1.',
+    android: 'Impor-saja: hanya bisa dipakai sesudah impor teks/file lontar1. dari CLI atau Web.',
+  },
+  {
+    aspect: 'Sinkronisasi akun',
+    cli: 'Tanpa login akun. Ekspor/impor paket lontar1. (PBKDF2 + AES-256-GCM + PIN).',
+    web: 'Tanpa login akun. WebCrypto baca/tulis teks lontar1. dan berkas .lontar.',
+    android: 'Tanpa login akun. Simpan kredensial impor di Android EncryptedSharedPreferences.',
+  },
+  {
+    aspect: 'Akses berkas & pemakaian token',
+    cli: 'Hemat token: tool terarah (baris, repo outline, grep, .docx/.pdf) dan indeks SQLite.',
+    web: 'Unggah manual teks/kode, .docx (murni browser), PDF, atau gambar (konfirmasi > 16.000 kar + /compact).',
+    android: 'Lampirkan teks/kode, .docx, gambar, atau PDF (<=4 hal visual) + konfirmasi > 16.000 kar & /compact.',
+  },
+  {
+    aspect: 'Dukungan provider & jaringan',
+    cli: 'Semua 10 provider bawaan + custom endpoint + Ollama lokal bebas CORS.',
+    web: 'Semua endpoint browser-CORS (DeepSeek & Ollama HTTP ditahan browser, tapi tetap ikut sinkronisasi).',
+    android: 'Native OkHttp: mendukung seluruh built-in termasuk DeepSeek & endpoint kustom bebas CORS.',
+  },
+  {
+    aspect: 'Streaming & keandalan jaringan',
+    cli: 'SSE streaming real-time, filter <think>, auto-failover & 12 bahasa.',
+    web: 'SSE streaming real-time, filter <think>, auto-failover provider CORS-ready, /models live & 12 bahasa.',
+    android: 'OkHttp SSE streaming real-time, auto-failover seluruh provider impor (termasuk DeepSeek), /models & 12 bahasa.',
+  },
+  {
+    aspect: 'Batasan utama',
+    cli: 'Antarmuka TUI/CLI menuntut familiaritas dasar menggunakan terminal.',
+    web: 'Perlu unggah berkas berulang jika konteks berbeda; tanpa eksekusi shell lokal.',
+    android: 'Tidak menyediakan form pengaturan API key manual; wajib impor paket dari perangkat lain.',
+  },
+];
+
 export const FAQ_ITEMS = [
   {
     q: 'Apakah Lontar butuh Node.js atau Python agar berjalan?',
-    a: 'Tidak. Lontar dikompilasi menjadi satu executable Rust statis untuk Linux, macOS, dan Windows. Dukungan pemrosesan media (ekstrak frame atau audio) hanya memanfaatkan ffmpeg apabila tersedia di sistem.',
+    a: 'Tidak. Lontar CLI dikompilasi menjadi satu executable Rust statis untuk Linux, macOS, dan Windows. Dukungan pemrosesan media hanya memanfaatkan ffmpeg apabila tersedia di sistem.',
+  },
+  {
+    q: 'Bagaimana cara memindahkan API key antar CLI, Web, dan Android tanpa login?',
+    a: 'Atur API key terlebih dahulu di Lontar CLI (/export-keys) atau Lontar Web (tab Sync), buat teks atau berkas paket lontar1. memakai PIN minimal 4 karakter, lalu tempel atau impor berkas tersebut beserta PIN di perangkat tujuan termasuk Android.',
   },
   {
     q: 'Bagaimana cara menyambungkan provider kustom seperti Hugging Face?',
-    a: 'Jalankan /custom huggingface https://router.huggingface.co/v1 di dalam TUI atau cek /guide url terlebih dahulu agar URL mengarah ke endpoint API OpenAI-compatible, bukan halaman web.',
+    a: 'Jalankan /custom huggingface https://router.huggingface.co/v1 di dalam TUI atau tambahkan di tab Endpoint Kustom pada Lontar Web. Pengaturan tersebut ikut terbawa di dalam paket lontar1. ke Android.',
   },
   {
-    q: 'Mengapa halaman ini tetap memakai CrootJS bersama React?',
-    a: 'Modul API (getJSON), deteksi perangkat (isMobile), dan toast (toastSuccess) di halaman ini tetap memuat CrootJS v0.0.28 secara langsung melalui ES module CDN untuk menjaga kompatibilitas standar proyek CRootAgent.',
+    q: 'Mengapa tidak dibuat versi aplikasi desktop GUI terpisah?',
+    a: 'Ekosistem Lontar dipusatkan pada tiga versi (CLI di terminal desktop, Web di browser, dan Android di ponsel) dengan satu protokol pertukaran kunci lontar1. agar ringkas dirawat dan dipakai lintas perangkat.',
   },
 ];
 
