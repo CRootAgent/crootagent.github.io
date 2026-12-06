@@ -9,6 +9,7 @@ import { formatBytes } from '../lib/platform';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const WEB_APP_URL = 'https://crootagent.github.io/lontar/';
 const QUICK_COMMANDS = {
   unix: 'curl -fsSL https://crootagent.github.io/install.sh | bash',
   win: 'irm https://crootagent.github.io/install.ps1 | iex',
@@ -151,13 +152,16 @@ export default function HeroStage({ userOS, release, matchedAsset, onCopyCommand
           <div className="hero-actions">
             <motion.a
               href={primaryHref}
-              className="btn btn-primary tabular"
+              className="btn btn-primary tabular hero-primary-dl"
               whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
             >
               {primaryLabel}
             </motion.a>
-            <a href="#rilis" className="btn btn-secondary">
-              Lihat rilis dan checksum
+            <a href={WEB_APP_URL} className="btn btn-secondary">
+              Buka Lontar Web
+            </a>
+            <a href="#demo" className="btn btn-secondary">
+              Coba Demo
             </a>
           </div>
 
@@ -197,7 +201,7 @@ export default function HeroStage({ userOS, release, matchedAsset, onCopyCommand
               </code>
               <motion.button
                 type="button"
-                className="btn btn-ghost"
+                className="btn btn-ghost cmd-copy-btn"
                 whileTap={prefersReducedMotion ? undefined : { scale: 0.96 }}
                 onClick={handleCopy}
               >

@@ -4,12 +4,12 @@ import { REPO_PAGE } from '../data/lontar';
 
 const NAV_ITEMS = [
   { href: '#unduh', label: 'Instalasi' },
+  { href: '#demo', label: 'Demo' },
   { href: '#arsitektur', label: 'Arsitektur' },
-  { href: '#alur', label: 'Alur' },
   { href: '#versi', label: 'Versi' },
-  { href: '#perintah', label: 'Perintah' },
   { href: '#rilis', label: 'Rilis' },
 ];
+const WEB_APP_URL = 'https://crootagent.github.io/lontar/';
 
 function getInitialTheme() {
   if (typeof document !== 'undefined' && document.documentElement.dataset.theme) {
@@ -87,6 +87,12 @@ export default function Navbar({ version }) {
               {item.label}
             </a>
           ))}
+          <a
+            href={WEB_APP_URL}
+            className="btn btn-primary nav-web-cta"
+          >
+            Buka Web
+          </a>
           <button
             type="button"
             className="theme-toggle-btn"
@@ -107,6 +113,9 @@ export default function Navbar({ version }) {
         </nav>
 
         <div className="mobile-header-actions">
+          <a href={WEB_APP_URL} className="btn btn-primary mobile-web-pill">
+            Web
+          </a>
           <button
             type="button"
             className="theme-toggle-btn mobile-theme-btn"
@@ -138,6 +147,13 @@ export default function Navbar({ version }) {
             transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
           >
             <nav className="mobile-drawer-nav" aria-label="Navigasi seluler">
+              <a
+                href={WEB_APP_URL}
+                className="btn btn-primary"
+                onClick={() => setMenuOpen(false)}
+              >
+                Buka Lontar Web
+              </a>
               {NAV_ITEMS.map((item) => (
                 <a
                   key={item.href}

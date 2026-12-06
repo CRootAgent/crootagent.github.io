@@ -3,6 +3,7 @@ import { MotionConfig } from 'motion/react';
 import { Globals as SpringGlobals } from '@react-spring/web';
 import Navbar from './components/Navbar';
 import HeroStage from './components/HeroStage';
+import InteractiveDemoSection from './components/InteractiveDemoSection';
 import ArchitectureSection from './components/ArchitectureSection';
 import HorizontalShowcaseSection from './components/HorizontalShowcaseSection';
 import ComparisonSection from './components/ComparisonSection';
@@ -151,6 +152,8 @@ export default function App() {
           matchedAsset={matchedAsset}
           onCopyCommand={handleCopyCommand}
         />
+
+        <InteractiveDemoSection />
 
         <ArchitectureSection />
 

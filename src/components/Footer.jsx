@@ -7,7 +7,7 @@ export default function Footer({ onOpenLegal }) {
         <div>
           <p className="footer-title">Lontar CLI · Ekosistem Terbuka GPL-3.0</p>
           <p className="footer-meta">
-            Produk Proyek 2 D4 Teknik Informatika, ULBI Bandung 2026. Pengembang: Ahmad Zakky Nurfauzan (NIM 714250028). Tanpa cookie pelacak &amp; tanpa server akun.
+            Produk Proyek 2 D4 Teknik Informatika, ULBI Bandung 2026. Pengembang: Ahmad Zakky Nurfauzan (NIM 714250028) &amp; Izat Ibrahimovic Irawan (NIM 714250024). Tanpa cookie pelacak &amp; tanpa server akun.
           </p>
         </div>
         <nav className="footer-links" aria-label="Tautan proyek dan legal">

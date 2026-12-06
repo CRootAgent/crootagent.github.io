@@ -107,7 +107,7 @@ export default function LegalModal({ open, initialTab = 'privacy', onClose }) {
                 <strong>Proyek:</strong> Ekosistem Lontar (CRootAgent) — Proyek 2 D4 Teknik Informatika, Universitas Logistik dan Bisnis Internasional (ULBI), Bandung, 2026.
               </p>
               <p>
-                <strong>Pengembang &amp; Kontak:</strong> Ahmad Zakky Nurfauzan (NIM 714250028) · Repositori &amp; pelaporan isu resmi melalui{' '}
+                <strong>Pengembang &amp; Kontak:</strong> Ahmad Zakky Nurfauzan (NIM 714250028) &amp; Izat Ibrahimovic Irawan (NIM 714250024) · Repositori &amp; pelaporan isu resmi melalui{' '}
                 <a
                   href="https://github.com/CRootAgent/crootagent/issues"
                   target="_blank"
