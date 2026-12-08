@@ -159,7 +159,7 @@ export default function ReleaseSection({
               <span className="summary-value accent tabular">
                 {releaseState.status === 'loading'
                   ? 'Memeriksa API...'
-                  : `${releaseState.tagName} · Mobile ${mobileReleaseState?.tagName || 'v3.1'}`}
+                  : `${releaseState.tagName} · Mobile ${mobileReleaseState?.tagName || 'v3.2'}`}
               </span>
             </div>
             <div className="summary-cell">
@@ -175,7 +175,7 @@ export default function ReleaseSection({
           {releaseState.status === 'error' && (
             <div className="release-status-banner error" role="status">
               <span>
-                {releaseState.message} Menampilkan daftar binary standar untuk v3.1.
+                {releaseState.message} Menampilkan daftar binary standar untuk v3.2.
               </span>
               <button type="button" className="btn btn-ghost" onClick={onRetryFetch}>
                 Muat ulang API
@@ -264,7 +264,7 @@ export default function ReleaseSection({
                 <h3 className="release-mobile-title">
                   Rilisan Mobile (Android APK){' '}
                   <span className="demo-badge tabular">
-                    {mobileReleaseState?.tagName || 'v3.1'}
+                    {mobileReleaseState?.tagName || 'v3.2'}
                   </span>
                 </h3>
                 <p className="release-mobile-sub">

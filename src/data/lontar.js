@@ -53,7 +53,7 @@ export const TUI_MODES = [
     description:
       'Mengindeks dokumen lokal dan menyusun Study Guide, PRD, atau Tasklist beserta kutipan sumber yang tersimpan permanen di SQLite.',
     lines: [
-      { kind: 'accent', text: '> @[docs/spesifikasi.pdf] Buat PRD & daftar tugas v3.1' },
+      { kind: 'accent', text: '> @[docs/spesifikasi.pdf] Buat PRD & daftar tugas v3.2' },
       { kind: 'plain', text: 'ingest SQLite chunks + indeks BM25 lokal' },
       { kind: 'plain', text: 'cmd    lontar prd / study-guide / tasklist' },
       { kind: 'amber', text: 'ekspor: ringkasan Markdown tersimpan ke sesi aktif' },
@@ -327,7 +327,7 @@ export const FALLBACK_ASSETS = [
 export const FALLBACK_MOBILE_ASSETS = [
   {
     osLabel: 'Android APK (Siap Pasang)',
-    name: 'lontar-v3.1.apk',
+    name: 'lontar-v3.2.apk',
     size: 7573359,
     downloadUrl: `${MOBILE_RELEASES_PAGE}`,
     shaUrl: null,

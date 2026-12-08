@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Presentasi Lontar v3.1 (CRootAgent) - Spatial 3D Deck</title>
-  <meta name="description" content="Presentasi spasial 3D Ekosistem Lontar v3.1 (CLI Rust, Web React/CrootJS, dan Android Native) oleh Ahmad Zakky Nurfauzan (NPM 714250028) & Izat Ibrahimovic Irawan (NPM 714250024).">
+  <title>Presentasi Lontar v3.2 (CRootAgent) - Spatial 3D Deck</title>
+  <meta name="description" content="Presentasi spasial 3D Ekosistem Lontar v3.2 (CLI Rust, Web React/CrootJS, dan Android Native) oleh Ahmad Zakky Nurfauzan (NPM 714250028) & Izat Ibrahimovic Irawan (NPM 714250024).">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,7 +30,7 @@
             <path d="M16 9l7.5 6.5L16 22l-2.4-2.4 4.8-4.1-4.8-4.1L16 9z" fill="#F2917B" />
             <rect x="24.5" y="21.5" width="3.5" height="3.5" rx="0.8" fill="currentColor" opacity="0.85" />
           </svg>
-          <span class="version-pill">Lontar v3.1</span>
+          <span class="version-pill">Lontar v3.2</span>
         </div>
 
         <h1 class="main-title">Ekosistem Lontar (CRootAgent)</h1>
@@ -45,7 +45,7 @@
           <button type="button" class="map-card" data-croot-target="#profil">
             <span class="map-step">02</span>
             <h3>Peran Tim &amp; Capstone</h3>
-            <p>Zakky (714250028) &amp; Izat (714250024), 122 test lolos</p>
+            <p>Zakky (714250028) &amp; Izat (714250024), 124 test lolos</p>
           </button>
           <button type="button" class="map-card" data-croot-target="#arsitektur">
             <span class="map-step">03</span>
@@ -70,7 +70,7 @@
           <button type="button" class="map-card" data-croot-target="#ekosistem">
             <span class="map-step">07</span>
             <h3>CLI, Web &amp; Android</h3>
-            <p>Rilis multi-OS otomatis &amp; lontar-v3.1.apk</p>
+            <p>Rilis multi-OS otomatis &amp; lontar-v3.2.apk</p>
           </button>
           <button type="button" class="map-card" data-croot-target="#kesimpulan">
             <span class="map-step">08</span>
@@ -148,10 +148,10 @@
           <div class="visual-card">
             <h4>Cakupan Verifikasi Otomatis</h4>
             <ul class="checklist">
-              <li><strong>83 Test CLI Rust:</strong> cargo test router, sync crypto, RAG SQLite, drag-drop, dan tool file.</li>
+              <li><strong>84 Test CLI Rust:</strong> cargo test router, sync crypto, RAG SQLite, UTF-8 TUI, dan tool file.</li>
               <li><strong>21 Test Lontar Web:</strong> Node test untuk WebCrypto, CrootJS storage, DOCX ZIP, SSE, dan failover.</li>
-              <li><strong>18 Test Android Unit:</strong> Kotlin JUnit untuk AES-GCM sync, lampiran, dan ViewModel.</li>
-              <li><strong>Build Terpadu v3.1:</strong> Multi-OS CLI, Web Pages, dan APK Android otomatis.</li>
+              <li><strong>19 Test Android Unit:</strong> Kotlin JUnit untuk AES-GCM sync, lampiran, draft, dan ViewModel.</li>
+              <li><strong>Build Terpadu v3.2:</strong> Multi-OS CLI, Web Pages, dan APK Android otomatis dengan Patch Notes.</li>
             </ul>
           </div>
         </div>
@@ -271,8 +271,8 @@ Izinkan perubahan berkas? [y/N]: y</code></pre>
 
           <div class="metrics-grid">
             <div class="metric-card">
-              <span class="metric-val accent">122 / 122</span>
-              <span class="metric-label">Total Test Lulus (83 CLI + 21 Web + 18 Android)</span>
+              <span class="metric-val accent">124 / 124</span>
+              <span class="metric-label">Total Test Lulus (84 CLI + 21 Web + 19 Android)</span>
             </div>
             <div class="metric-card">
               <span class="metric-val ok">10,2 MB</span>
@@ -284,7 +284,7 @@ Izinkan perubahan berkas? [y/N]: y</code></pre>
             </div>
             <div class="metric-card">
               <span class="metric-val warn">7,3 MB</span>
-              <span class="metric-label">APK Android Native <code class="nowrap-code">lontar-v3.1.apk</code></span>
+              <span class="metric-label">APK Android Native <code class="nowrap-code">lontar-v3.2.apk</code></span>
             </div>
           </div>
 
@@ -309,17 +309,17 @@ Izinkan perubahan berkas? [y/N]: y</code></pre>
       <section id="ekosistem" class="croot-node slide split" data-croot-step="8" data-croot-x="-1850" data-croot-y="1350" data-croot-z="-60" data-croot-rx="6" data-croot-ry="8">
         <div class="slide-content">
           <span class="step-num">07 / Ekosistem Lintas Perangkat</span>
-          <h2>Tiga Platform Terhubung, Satu Rilis Terpadu v3.1</h2>
+          <h2>Tiga Platform Terhubung, Satu Rilis Terpadu v3.2</h2>
           <p class="lead-copy">Pipeline GitHub Actions membangun binary CLI multi-OS, portal Web statis, serta paket APK Android:</p>
           <ul class="feature-list">
             <li><strong>Lontar CLI:</strong> Linux x86_64, macOS Apple Silicon (arm64), macOS Intel, &amp; Windows x86_64 + SHA256.</li>
             <li><strong>Lontar Web:</strong> React 19 + Vite + CrootJS dengan pembaca <code>.docx</code> murni browser, 12 bahasa, dan tema terang/gelap.</li>
-            <li><strong>Lontar Android:</strong> Material You adaptif, top-sheet pemilihan model, lampiran foto/video/audio/PDF, serta <code>lontar-v3.1.apk</code>.</li>
+            <li><strong>Lontar Android:</strong> Material You adaptif, top-sheet pemilihan model, lampiran foto/video/audio/PDF, serta <code>lontar-v3.2.apk</code>.</li>
           </ul>
         </div>
         <div class="slide-visual">
           <div class="visual-card">
-            <h4>Target Distribusi Resmi v3.1</h4>
+            <h4>Target Distribusi Resmi v3.2</h4>
             <div class="os-badges-preview">
               <span>Linux x64</span>
               <span>macOS arm64</span>
@@ -339,7 +339,7 @@ Izinkan perubahan berkas? [y/N]: y</code></pre>
       <!-- NODE 9: KESIMPULAN (Mid-Left) -->
       <section id="kesimpulan" class="croot-node slide cover" data-croot-step="9" data-croot-x="-1850" data-croot-y="0" data-croot-z="-40" data-croot-rx="0" data-croot-ry="8">
         <span class="step-num">08 / Kesimpulan</span>
-        <h2 class="conclusion-title">Lontar v3.1: Cepat di Terminal, Siap di Web &amp; Ponsel</h2>
+        <h2 class="conclusion-title">Lontar v3.2: Cepat di Terminal, Siap di Web &amp; Ponsel</h2>
         <p class="subtitle">Menyatukan efisiensi biner Rust, kepraktisan antarmuka peramban dan Android, serta keamanan kredensial lokal.</p>
 
         <div class="summary-points">
@@ -353,7 +353,7 @@ Izinkan perubahan berkas? [y/N]: y</code></pre>
           </div>
           <div class="point-box">
             <h4>Aman &amp; Terverifikasi</h4>
-            <p>HITL diff preview di CLI, penyimpanan terenkripsi lokal, serta 122 pengujian otomatis lolos.</p>
+            <p>HITL diff preview di CLI, penyimpanan terenkripsi lokal, serta 124 pengujian otomatis lolos.</p>
           </div>
         </div>
 

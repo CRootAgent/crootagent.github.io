@@ -25,6 +25,6 @@ npm run preview
 
 ## Lisensi & Kontribusi
 
-Dilisensikan di bawah **GNU General Public License v3.0 (GPL-3.0)**, ekosistem Lontar v3.1.
+Dilisensikan di bawah **GNU General Public License v3.0 (GPL-3.0)**, ekosistem Lontar v3.2.
 Bagian dari Proyek 2 D4 Teknik Informatika, Universitas Logistik dan Bisnis Internasional (ULBI), Bandung.
 Pengembang: **Ahmad Zakky Nurfauzan** (NPM: **714250028**) & **Izat Ibrahimovic Irawan** (NPM: **714250024**).
