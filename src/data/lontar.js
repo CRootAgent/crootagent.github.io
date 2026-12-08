@@ -29,7 +29,7 @@ export const TUI_MODES = [
     lines: [
       { kind: 'accent', text: '> Perbaiki modal & simpan cadangan config.toml.bak' },
       { kind: 'plain', text: 'tool edit_file   src/config.rs     [+18 / -4]  dikonfirmasi' },
-      { kind: 'plain', text: 'tool run_command cargo test        [65 passed] keluar 0' },
+      { kind: 'plain', text: 'tool run_command cargo test        [90 passed] keluar 0' },
       { kind: 'amber', text: 'status: siap Commit / Turbo / Auto permission' },
     ],
   },
@@ -53,7 +53,7 @@ export const TUI_MODES = [
     description:
       'Mengindeks dokumen lokal dan menyusun Study Guide, PRD, atau Tasklist beserta kutipan sumber yang tersimpan permanen di SQLite.',
     lines: [
-      { kind: 'accent', text: '> @[docs/spesifikasi.pdf] Buat PRD & daftar tugas v3.3' },
+      { kind: 'accent', text: '> @[docs/spesifikasi.pdf] Buat PRD & daftar tugas v4.0' },
       { kind: 'plain', text: 'ingest SQLite chunks + indeks BM25 lokal' },
       { kind: 'plain', text: 'cmd    lontar prd / study-guide / tasklist' },
       { kind: 'amber', text: 'ekspor: ringkasan Markdown tersimpan ke sesi aktif' },
@@ -140,8 +140,12 @@ export const CLI_REFERENCES = [
     desc: 'Hubungkan provider AI bawaan atau endpoint OpenAI-compatible baru.',
   },
   {
-    cmd: '/export-keys & /import-keys',
-    desc: 'Ekspor atau impor paket terenkripsi lontar1. ber-PIN ke Web dan Android.',
+    cmd: '/export-keys & lontar config export --qr',
+    desc: 'Ekspor paket terenkripsi lontar1. beserta QR code terminal untuk dipindai langsung dari Android.',
+  },
+  {
+    cmd: 'lontar doctor & lontar update',
+    desc: 'Diagnosa environment lokal (config, DB, ffmpeg) dan cek versi rilis GitHub terbaru.',
   },
   {
     cmd: '/models & /guide url',
@@ -193,15 +197,15 @@ export const VERSION_COMPARISON_ROWS = [
   },
   {
     aspect: 'Pengaturan API key',
-    cli: 'Penuh: /provider, /custom, config.toml, dan ekspor/impor paket lontar1.',
-    web: 'Penuh di browser (localStorage), bisa atur key & ekspor/impor paket lontar1.',
-    android: 'Impor-saja: hanya bisa dipakai sesudah impor teks/file lontar1. dari CLI atau Web.',
+    cli: 'Penuh: /provider, /custom, config.toml, serta ekspor/impor teks & QR lontar1.',
+    web: 'Penuh di browser (localStorage), atur key/endpoint & buat QR atau berkas lontar1.',
+    android: 'Dua arah: atur API key manual dari onboarding, pindai QR/file lontar1., atau ekspor ulang ke CLI/Web.',
   },
   {
     aspect: 'Sinkronisasi akun',
-    cli: 'Tanpa login akun. Ekspor/impor paket lontar1. (PBKDF2 + AES-256-GCM + PIN).',
-    web: 'Tanpa login akun. WebCrypto baca/tulis teks lontar1. dan berkas .lontar.',
-    android: 'Tanpa login akun. Simpan kredensial impor di Android EncryptedSharedPreferences.',
+    cli: 'Tanpa login akun. Ekspor/impor paket & QR lontar1. (PBKDF2 + AES-256-GCM + PIN).',
+    web: 'Tanpa login akun. WebCrypto baca/tulis teks, QR code, berkas .lontar, dan backup sesi JSON.',
+    android: 'Tanpa login akun. Android EncryptedSharedPreferences + kunci biometrik & backup sesi JSON.',
   },
   {
     aspect: 'Akses berkas & pemakaian token',
@@ -225,7 +229,7 @@ export const VERSION_COMPARISON_ROWS = [
     aspect: 'Batasan utama',
     cli: 'Antarmuka TUI/CLI menuntut familiaritas dasar menggunakan terminal.',
     web: 'Perlu unggah berkas berulang jika konteks berbeda; tanpa eksekusi shell lokal.',
-    android: 'Tidak menyediakan form pengaturan API key manual; wajib impor paket dari perangkat lain.',
+    android: 'Tidak menjalankan eksekusi shell/edit repositori lokal seperti CLI desktop.',
   },
 ];
 
@@ -236,7 +240,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: 'Bagaimana cara memindahkan API key antar CLI, Web, dan Android tanpa login?',
-    a: 'Atur API key terlebih dahulu di Lontar CLI (/export-keys) atau Lontar Web (tab Sync), buat teks atau berkas paket lontar1. memakai PIN minimal 4 karakter, lalu tempel atau impor berkas tersebut beserta PIN di perangkat tujuan termasuk Android.',
+    a: 'Buat paket terenkripsi lontar1. memakai PIN di CLI (lontar config export --qr atau /export-keys), Web (tab Sync), maupun Android (Ekspor Paket & QR), lalu pindai QR code atau impor berkas .lontar di perangkat tujuan.',
   },
   {
     q: 'Bagaimana cara menyambungkan provider kustom seperti Hugging Face?',
@@ -287,9 +291,9 @@ export const HORIZONTAL_WORKFLOW_CARDS = [
   {
     step: '06',
     tag: 'Mobile Native',
-    title: 'Android Impor-Saja Berbasis OkHttp',
-    body: 'Membuka akses API di ponsel lewat impor paket lontar1. menuju EncryptedSharedPreferences, mendukung DeepSeek & URL HTTP lokal bebas CORS, PDF visual, dan multi-sesi.',
-    metric: 'Android minSdk 26 · Jetpack ViewBinding',
+    title: 'Android Native + QR Sync, Suara & Biometrik',
+    body: 'Mendukung pindai/ekspor QR lontar1., setup manual, Voice Input & Read Aloud, kunci biometrik, kartu kode syntax-highlighted, Share Target, serta cadangan sesi JSON di EncryptedSharedPreferences.',
+    metric: 'Android minSdk 26 · Jetpack Biometric & ZXing',
   },
 ];
 
@@ -327,8 +331,8 @@ export const FALLBACK_ASSETS = [
 export const FALLBACK_MOBILE_ASSETS = [
   {
     osLabel: 'Android APK (Siap Pasang)',
-    name: 'lontar-v3.3.apk',
-    size: 7573359,
+    name: 'lontar-v4.0.apk',
+    size: 8178892,
     downloadUrl: `${MOBILE_RELEASES_PAGE}`,
     shaUrl: null,
   },

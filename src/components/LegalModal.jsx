@@ -116,7 +116,7 @@ export default function LegalModal({ open, initialTab = 'privacy', onClose }) {
                 <div className="legal-prose">
                   <h3>Identitas Pengembang &amp; Penghapusan Data Lokal</h3>
                   <p>
-                    <strong>Proyek:</strong> Ekosistem Lontar (CRootAgent) v3.3, Proyek 2 D4 Teknik Informatika, Universitas Logistik dan Bisnis Internasional (ULBI), Bandung, 2026.
+                    <strong>Proyek:</strong> Ekosistem Lontar (CRootAgent) v4.0, Proyek 2 D4 Teknik Informatika, Universitas Logistik dan Bisnis Internasional (ULBI), Bandung, 2026.
                   </p>
                   <p>
                     <strong>Pengembang &amp; Kontak:</strong> Ahmad Zakky Nurfauzan (NPM 714250028) &amp; Izat Ibrahimovic Irawan (NPM 714250024) · Repositori &amp; pelaporan isu resmi melalui{' '}

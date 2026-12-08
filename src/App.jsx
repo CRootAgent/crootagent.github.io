@@ -18,7 +18,7 @@ const LegalModal = lazy(() => import('./components/LegalModal'));
 
 const INITIAL_RELEASE = {
   status: 'loading',
-  tagName: 'v3.3',
+  tagName: 'v4.0',
   dateLabel: '8 Desember 2026',
   assets: [],
   message: '',
@@ -79,7 +79,7 @@ export default function App() {
       if (status === 200 && data && Array.isArray(data.assets) && data.assets.length > 0) {
         setReleaseState({
           status: 'ready',
-          tagName: data.tag_name || 'v3.3',
+          tagName: data.tag_name || 'v4.0',
           dateLabel: formatReleaseDate(data.published_at || data.created_at),
           assets: data.assets,
           message: '',
@@ -87,7 +87,7 @@ export default function App() {
       } else {
         setReleaseState({
           status: 'error',
-          tagName: 'v3.3',
+          tagName: 'v4.0',
           dateLabel: '8 Desember 2026',
           assets: [],
           message:
@@ -97,7 +97,7 @@ export default function App() {
     } else {
       setReleaseState({
         status: 'error',
-        tagName: 'v3.3',
+        tagName: 'v4.0',
         dateLabel: '8 Desember 2026',
         assets: [],
         message: 'Gagal menghubungi GitHub Releases API.',
@@ -109,7 +109,7 @@ export default function App() {
       if (status === 200 && data && Array.isArray(data.assets) && data.assets.length > 0) {
         setMobileReleaseState({
           status: 'ready',
-          tagName: data.tag_name || 'v3.3',
+          tagName: data.tag_name || 'v4.0',
           dateLabel: formatReleaseDate(data.published_at || data.created_at),
           assets: data.assets,
           message: '',
@@ -117,7 +117,7 @@ export default function App() {
       } else {
         setMobileReleaseState({
           status: 'error',
-          tagName: 'v3.3',
+          tagName: 'v4.0',
           dateLabel: '8 Desember 2026',
           assets: [],
           message:
@@ -127,7 +127,7 @@ export default function App() {
     } else {
       setMobileReleaseState({
         status: 'error',
-        tagName: 'v3.3',
+        tagName: 'v4.0',
         dateLabel: '8 Desember 2026',
         assets: [],
         message: 'Gagal mengambil rilis APK dari GitHub API.',
