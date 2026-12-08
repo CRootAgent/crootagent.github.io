@@ -29,7 +29,7 @@ export const TUI_MODES = [
     lines: [
       { kind: 'accent', text: '> Perbaiki modal & simpan cadangan config.toml.bak' },
       { kind: 'plain', text: 'tool edit_file   src/config.rs     [+18 / -4]  dikonfirmasi' },
-      { kind: 'plain', text: 'tool run_command cargo test        [91 passed] keluar 0' },
+      { kind: 'plain', text: 'tool run_command cargo test        [92 passed] keluar 0' },
       { kind: 'amber', text: 'status: siap Commit / Turbo / Auto permission' },
     ],
   },
@@ -53,7 +53,7 @@ export const TUI_MODES = [
     description:
       'Mengindeks dokumen lokal dan menyusun Study Guide, PRD, atau Tasklist beserta kutipan sumber yang tersimpan permanen di SQLite.',
     lines: [
-      { kind: 'accent', text: '> @[docs/spesifikasi.pdf] Buat PRD & daftar tugas v4.1' },
+      { kind: 'accent', text: '> @[docs/spesifikasi.pdf] Buat PRD & daftar tugas v4.2' },
       { kind: 'plain', text: 'ingest SQLite chunks + indeks BM25 lokal' },
       { kind: 'plain', text: 'cmd    lontar prd / study-guide / tasklist' },
       { kind: 'amber', text: 'ekspor: ringkasan Markdown tersimpan ke sesi aktif' },
@@ -331,7 +331,7 @@ export const FALLBACK_ASSETS = [
 export const FALLBACK_MOBILE_ASSETS = [
   {
     osLabel: 'Android APK (Siap Pasang)',
-    name: 'lontar-v4.1.apk',
+    name: 'lontar-v4.2.apk',
     size: 8178892,
     downloadUrl: `${MOBILE_RELEASES_PAGE}`,
     shaUrl: null,

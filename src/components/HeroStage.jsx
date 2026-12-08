@@ -274,7 +274,7 @@ export default function HeroStage({ userOS, release, matchedAsset, onCopyCommand
               </pre>
               <div className="tui-spec-meta">
                 <span>
-                  Versi aktif: <strong>{release?.tagName || 'v4.1'}</strong>
+                  Versi aktif: <strong>{release?.tagName || 'v4.2'}</strong>
                 </span>
                 <span>
                   Tools siap: <strong>12 bawaan</strong>
