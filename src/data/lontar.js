@@ -29,7 +29,7 @@ export const TUI_MODES = [
     lines: [
       { kind: 'accent', text: '> Perbaiki modal & simpan cadangan config.toml.bak' },
       { kind: 'plain', text: 'tool edit_file   src/config.rs     [+18 / -4]  dikonfirmasi' },
-      { kind: 'plain', text: 'tool run_command cargo test        [90 passed] keluar 0' },
+      { kind: 'plain', text: 'tool run_command cargo test        [91 passed] keluar 0' },
       { kind: 'amber', text: 'status: siap Commit / Turbo / Auto permission' },
     ],
   },
@@ -53,7 +53,7 @@ export const TUI_MODES = [
     description:
       'Mengindeks dokumen lokal dan menyusun Study Guide, PRD, atau Tasklist beserta kutipan sumber yang tersimpan permanen di SQLite.',
     lines: [
-      { kind: 'accent', text: '> @[docs/spesifikasi.pdf] Buat PRD & daftar tugas v4.0' },
+      { kind: 'accent', text: '> @[docs/spesifikasi.pdf] Buat PRD & daftar tugas v4.1' },
       { kind: 'plain', text: 'ingest SQLite chunks + indeks BM25 lokal' },
       { kind: 'plain', text: 'cmd    lontar prd / study-guide / tasklist' },
       { kind: 'amber', text: 'ekspor: ringkasan Markdown tersimpan ke sesi aktif' },
@@ -197,9 +197,9 @@ export const VERSION_COMPARISON_ROWS = [
   },
   {
     aspect: 'Pengaturan API key',
-    cli: 'Penuh: /provider, /custom, config.toml, serta ekspor/impor teks & QR lontar1.',
-    web: 'Penuh di browser (localStorage), atur key/endpoint & buat QR atau berkas lontar1.',
-    android: 'Dua arah: atur API key manual dari onboarding, pindai QR/file lontar1., atau ekspor ulang ke CLI/Web.',
+    cli: 'Penuh: /provider, /custom, config.toml, serta ekspor/impor teks & QR ringkas lontar1z.',
+    web: 'Penuh di browser (localStorage), atur key/endpoint & buat QR ringkas atau berkas .lontar.',
+    android: 'Impor-saja: pindai QR portrait (lontar1z.) atau impor berkas .lontar dari CLI atau Web.',
   },
   {
     aspect: 'Sinkronisasi akun',
@@ -229,7 +229,7 @@ export const VERSION_COMPARISON_ROWS = [
     aspect: 'Batasan utama',
     cli: 'Antarmuka TUI/CLI menuntut familiaritas dasar menggunakan terminal.',
     web: 'Perlu unggah berkas berulang jika konteks berbeda; tanpa eksekusi shell lokal.',
-    android: 'Tidak menjalankan eksekusi shell/edit repositori lokal seperti CLI desktop.',
+    android: 'Import-only tanpa input API key/endpoint manual, ekspor QR, atau mode Build/Plan/Study.',
   },
 ];
 
@@ -240,7 +240,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: 'Bagaimana cara memindahkan API key antar CLI, Web, dan Android tanpa login?',
-    a: 'Buat paket terenkripsi lontar1. memakai PIN di CLI (lontar config export --qr atau /export-keys), Web (tab Sync), maupun Android (Ekspor Paket & QR), lalu pindai QR code atau impor berkas .lontar di perangkat tujuan.',
+    a: 'Buat QR Code ringkas (lontar1z.) atau berkas .lontar memakai PIN di Lontar CLI (/qr atau lontar config export --qr) maupun Lontar Web (tab Sinkronisasi -> Buat QR & Salin), lalu pindai QR portrait dari Lontar Android.',
   },
   {
     q: 'Bagaimana cara menyambungkan provider kustom seperti Hugging Face?',
@@ -291,8 +291,8 @@ export const HORIZONTAL_WORKFLOW_CARDS = [
   {
     step: '06',
     tag: 'Mobile Native',
-    title: 'Android Native + QR Sync, Suara & Biometrik',
-    body: 'Mendukung pindai/ekspor QR lontar1., setup manual, Voice Input & Read Aloud, kunci biometrik, kartu kode syntax-highlighted, Share Target, serta cadangan sesi JSON di EncryptedSharedPreferences.',
+    title: 'Android Import-Only + Pindai QR Portrait & Biometrik',
+    body: 'Impor kredensial dari CLI/Web lewat kamera QR portrait (lontar1z.) atau berkas .lontar menuju EncryptedSharedPreferences, lengkap dengan kunci biometrik, Voice/TTS, kartu kode, Share Target, dan cadangan sesi JSON.',
     metric: 'Android minSdk 26 · Jetpack Biometric & ZXing',
   },
 ];
@@ -331,7 +331,7 @@ export const FALLBACK_ASSETS = [
 export const FALLBACK_MOBILE_ASSETS = [
   {
     osLabel: 'Android APK (Siap Pasang)',
-    name: 'lontar-v4.0.apk',
+    name: 'lontar-v4.1.apk',
     size: 8178892,
     downloadUrl: `${MOBILE_RELEASES_PAGE}`,
     shaUrl: null,
