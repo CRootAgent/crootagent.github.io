@@ -18,8 +18,8 @@ const LegalModal = lazy(() => import('./components/LegalModal'));
 
 const INITIAL_RELEASE = {
   status: 'loading',
-  tagName: 'v1.3',
-  dateLabel: '6 Desember 2026',
+  tagName: 'v3.1',
+  dateLabel: '8 Desember 2026',
   assets: [],
   message: '',
 };
@@ -31,7 +31,7 @@ function formatReleaseDate(rawDate) {
         month: 'long',
         day: 'numeric',
       })
-    : '6 Desember 2026';
+    : '8 Desember 2026';
 }
 
 export default function App() {
@@ -79,7 +79,7 @@ export default function App() {
       if (status === 200 && data && Array.isArray(data.assets) && data.assets.length > 0) {
         setReleaseState({
           status: 'ready',
-          tagName: data.tag_name || 'v1.3',
+          tagName: data.tag_name || 'v3.1',
           dateLabel: formatReleaseDate(data.published_at || data.created_at),
           assets: data.assets,
           message: '',
@@ -87,8 +87,8 @@ export default function App() {
       } else {
         setReleaseState({
           status: 'error',
-          tagName: 'v1.3',
-          dateLabel: '6 Desember 2026',
+          tagName: 'v3.1',
+          dateLabel: '8 Desember 2026',
           assets: [],
           message:
             (data && data.message) || 'API GitHub Releases tidak tersedia atau terkena batas laju.',
@@ -97,8 +97,8 @@ export default function App() {
     } else {
       setReleaseState({
         status: 'error',
-        tagName: 'v1.3',
-        dateLabel: '6 Desember 2026',
+        tagName: 'v3.1',
+        dateLabel: '8 Desember 2026',
         assets: [],
         message: 'Gagal menghubungi GitHub Releases API.',
       });
@@ -109,7 +109,7 @@ export default function App() {
       if (status === 200 && data && Array.isArray(data.assets) && data.assets.length > 0) {
         setMobileReleaseState({
           status: 'ready',
-          tagName: data.tag_name || 'v1.3',
+          tagName: data.tag_name || 'v3.1',
           dateLabel: formatReleaseDate(data.published_at || data.created_at),
           assets: data.assets,
           message: '',
@@ -117,8 +117,8 @@ export default function App() {
       } else {
         setMobileReleaseState({
           status: 'error',
-          tagName: 'v1.3',
-          dateLabel: '6 Desember 2026',
+          tagName: 'v3.1',
+          dateLabel: '8 Desember 2026',
           assets: [],
           message:
             (data && data.message) || 'Rilis APK GitHub belum merespons.',
@@ -127,8 +127,8 @@ export default function App() {
     } else {
       setMobileReleaseState({
         status: 'error',
-        tagName: 'v1.3',
-        dateLabel: '6 Desember 2026',
+        tagName: 'v3.1',
+        dateLabel: '8 Desember 2026',
         assets: [],
         message: 'Gagal mengambil rilis APK dari GitHub API.',
       });

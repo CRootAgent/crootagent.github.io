@@ -14,7 +14,7 @@ export function detectUserOS(mobileDetected = false) {
     return {
       os: 'Android',
       arch: 'APK',
-      assetName: 'lontar-v1.3.apk',
+      assetName: 'lontar-v3.1.apk',
       isMobileApk: true,
       label: 'Unduh APK Android',
     };

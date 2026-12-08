@@ -1,4 +1,4 @@
-// Presentasi Spasial 3D Lontar v1.3 (CRootAgent)
+// Presentasi Spasial 3D Lontar v3.1 (CRootAgent)
 // Engine: crootss (https://crootss.if.co.id)
 
 import { croot } from 'https://cdn.jsdelivr.net/gh/crootss/crootss@v0.4.0/croot.min.js';
