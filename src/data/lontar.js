@@ -8,332 +8,287 @@ export const API_MOBILE_RELEASE = `https://api.github.com/repos/${GITHUB_MOBILE_
 export const MOBILE_RELEASES_PAGE = `https://github.com/${GITHUB_MOBILE_REPO}/releases/latest`;
 export const MOBILE_REPO_PAGE = `https://github.com/${GITHUB_MOBILE_REPO}`;
 
-// Authentic ASCII block mark from install.sh / install.ps1
-export const LONTAR_ASCII_ROWS = [
-  '  ██        ▄██▄',
-  '  ██          ▀██▄',
-  '  ██            ▀██▄',
-  '  ██              ███',
-  '  ██            ▄██▀',
-  '▄▄██████      ▄██▀    ▄█▄',
-  '▀▀▀▀▀▀▀▀    ▀▀▀▀      ▀▀▀',
+export const WEB_APP_URL = 'https://crootagent.github.io/lontar/';
+export const PRESENTATION_URL = 'https://crootagent.github.io/presentasi/';
+
+export const CAKEPAN_LEAVES = [
+  {
+    id: 'cli',
+    numeral: 'I',
+    platform: 'Lontar CLI',
+    subtitle: 'Biner Rust tunggal di terminal Anda',
+    summary:
+      'Menyunting berkas secara bedah dengan pratinjau diff sebelum menulis, menelusuri repositori, mengindeks dokumen ke SQLite FTS5, dan menyambung perkakas MCP lokal.',
+    facts: [
+      { label: 'Startup dingin (n=30)', value: '4,27 ms' },
+      { label: 'Memori siaga RSS', value: '9,51 MB' },
+      { label: 'Perkakas bawaan', value: '14 tool + MCP' },
+      { label: 'Uji otomatis Rust', value: '107 lulus' },
+    ],
+    command: 'curl -fsSL https://crootagent.github.io/install.sh | bash',
+    actionLabel: 'Lihat perintah pasang CLI',
+    actionHref: '#pasang',
+    external: false,
+  },
+  {
+    id: 'web',
+    numeral: 'II',
+    platform: 'Lontar Web Console',
+    subtitle: 'Ruang kerja browser berbasis CrootJS tanpa instalasi',
+    summary:
+      'Streaming langsung dari API pilihan Anda tanpa server relai. Membaca berkas teks, PDF, DOCX, PPTX, XLSX, EPUB, dan ZIP di browser, serta mencetak kode QR lontar1z. untuk ponsel.',
+    facts: [
+      { label: 'Pustaka inti', value: 'React 19 + CrootJS 0.0.28' },
+      { label: 'Enkripsi lokal', value: 'WebCrypto AES-256-GCM' },
+      { label: 'Mode kerja', value: 'Build, Plan, Study' },
+      { label: 'Uji otomatis Web', value: '31 lulus' },
+    ],
+    command: 'lontar serve --port 4310',
+    actionLabel: 'Buka Lontar Web Console',
+    actionHref: WEB_APP_URL,
+    external: true,
+  },
+  {
+    id: 'android',
+    numeral: 'III',
+    platform: 'Lontar Android',
+    subtitle: 'Klien Kotlin ringan dengan impor sekali pindai QR',
+    summary:
+      'Dirancang khusus untuk dibawa bergerak tanpa repot mengetik API key di layar ponsel. Pindai QR portrait dari CLI atau Web ke EncryptedSharedPreferences, lengkap dengan kunci biometrik dan riwayat Room.',
+    facts: [
+      { label: 'Alur kredensial', value: 'Impor QR lontar1z. / berkas' },
+      { label: 'Proteksi perangkat', value: 'Jetpack Biometric + Keystore' },
+      { label: 'Dukungan jaringan', value: 'OkHttp SSE bebas CORS' },
+      { label: 'Uji unit JUnit', value: '35 lulus' },
+    ],
+    command: 'lontar config export --qr',
+    actionLabel: 'Unduh APK rilis Android',
+    actionHref: '#pasang',
+    external: false,
+  },
 ];
 
-export const TUI_MODES = [
+// Real verified datasets from laporan/artikel_ieee_access/scripts/q1_exp12_results.json
+export const EXP1_STARTUP = [
+  { id: 'lontar', name: 'Lontar CLI (Rust)', meanMs: 4.27, stdMs: 0.23, ratioLabel: 'Acuan (1x)', highlight: true },
+  { id: 'python', name: 'Python 3.14 (kosong)', meanMs: 20.0, stdMs: 0.26, ratioLabel: '4,68x lebih lambat', highlight: false },
+  { id: 'node', name: 'Node.js 24 (kosong)', meanMs: 23.58, stdMs: 0.23, ratioLabel: '5,52x lebih lambat', highlight: false },
+  { id: 'npx', name: 'npx wrapper', meanMs: 79.09, stdMs: 12.31, ratioLabel: '18,52x lebih lambat', highlight: false },
+];
+
+export const EXP1_RSS = [
+  { id: 'lontar', name: 'Lontar CLI (Rust)', meanMb: 9.51, note: 'Biner statis 15,44 MB', highlight: true },
+  { id: 'python', name: 'Python 3 REPL', meanMb: 18.81, note: '1,98x lebih besar', highlight: false },
+  { id: 'node', name: 'Node.js REPL', meanMb: 43.51, note: '4,58x lebih besar (hemat 78,1%)', highlight: false },
+];
+
+// Real verified datasets from laporan/artikel_ieee_access/scripts/q1_exp34_results.json
+export const EXP3_FAILOVER = [
   {
-    id: 'build',
-    label: 'Build',
-    guard: 'HITL Diff Guard Aktif',
-    description:
-      'Menulis kode, menambal berkas secara bedah, dan menjalankan perintah shell dengan konfirmasi eksplisit pada mode izin Default atau Request Review.',
-    lines: [
-      { kind: 'accent', text: '> Perbaiki modal & simpan cadangan config.toml.bak' },
-      { kind: 'plain', text: 'tool edit_file   src/config.rs     [+18 / -4]  dikonfirmasi' },
-      { kind: 'plain', text: 'tool run_command cargo test        [92 passed] keluar 0' },
-      { kind: 'amber', text: 'status: siap Commit / Turbo / Auto permission' },
-    ],
+    faultRate: 0,
+    trials: 40,
+    singleTcr: 100,
+    routerTcr: 100,
+    failovers: 0,
+    meanMs: 0.48,
+    summary: 'Kondisi jaringan normal. Permintaan selesai di provider utama tanpa perpindahan.',
   },
   {
-    id: 'plan',
-    label: 'Plan',
-    guard: 'Hanya Baca Workspace',
-    description:
-      'Menelusuri direktori, mencari simbol dengan grep, dan memeriksa web tanpa mengubah berkas lokal sebelum rencana disetujui.',
-    lines: [
-      { kind: 'accent', text: '> @src/router/ Bedah alur failover antar provider' },
-      { kind: 'plain', text: 'tool find_files  src/**/*.rs       [24 berkas dipindai]' },
-      { kind: 'plain', text: 'tool grep_search EndpointHealth    [9 kecocokan]' },
-      { kind: 'amber', text: 'output: rencana implementasi bertahap (tanpa modifikasi disk)' },
-    ],
+    faultRate: 25,
+    trials: 40,
+    singleTcr: 95,
+    routerTcr: 100,
+    failovers: 24,
+    meanMs: 0.55,
+    summary: 'Gangguan ringan 25%. 24 lonjakan HTTP 429/404 dialihkan ke jalur cadangan tanpa gagal satu pun.',
   },
   {
-    id: 'study',
-    label: 'Study',
-    guard: 'SQLite + BM25 Grounding',
-    description:
-      'Mengindeks dokumen lokal dan menyusun Study Guide, PRD, atau Tasklist beserta kutipan sumber yang tersimpan permanen di SQLite.',
-    lines: [
-      { kind: 'accent', text: '> @[docs/spesifikasi.pdf] Buat PRD & daftar tugas v4.2' },
-      { kind: 'plain', text: 'ingest SQLite chunks + indeks BM25 lokal' },
-      { kind: 'plain', text: 'cmd    lontar prd / study-guide / tasklist' },
-      { kind: 'amber', text: 'ekspor: ringkasan Markdown tersimpan ke sesi aktif' },
-    ],
+    faultRate: 50,
+    trials: 40,
+    singleTcr: 35,
+    routerTcr: 100,
+    failovers: 23,
+    meanMs: 0.47,
+    summary: 'Separuh permintaan ditolak API. Klien satu provider jatuh ke 35%, sedangkan Smart Router bertahan di 100% (+65 poin persentase).',
+  },
+  {
+    faultRate: 75,
+    trials: 40,
+    singleTcr: 25,
+    routerTcr: 60,
+    failovers: 24,
+    meanMs: 0.59,
+    summary: 'Beban ekstrem 75% galat serentak. Router tetap menuntaskan 60% tugas, lebih dari dua kali lipat klien tunggal (25%).',
   },
 ];
 
-export const INSTALL_METHODS = [
+export const EXP3_OVERFLOW_32K = {
+  trials: 20,
+  recovered: 20,
+  ratePct: 100,
+  meanMs: 1.97,
+};
+
+export const EXP4_CRYPTO_SCALING = [
+  { providers: 1, rawBytes: 985, plainChars: 1383, compactChars: 288, reductionPct: 79.2, encryptMs: 27.3 },
+  { providers: 2, rawBytes: 1151, plainChars: 1604, compactChars: 320, reductionPct: 80.0, encryptMs: 25.2 },
+  { providers: 4, rawBytes: 1483, plainChars: 2047, compactChars: 355, reductionPct: 82.7, encryptMs: 25.1 },
+  { providers: 6, rawBytes: 1815, plainChars: 2490, compactChars: 388, reductionPct: 84.4, encryptMs: 25.1 },
+  { providers: 8, rawBytes: 2147, plainChars: 2932, compactChars: 423, reductionPct: 85.6, encryptMs: 25.3 },
+  { providers: 12, rawBytes: 2823, plainChars: 3834, compactChars: 501, reductionPct: 86.9, encryptMs: 25.4 },
+  { providers: 16, rawBytes: 3503, plainChars: 4740, compactChars: 575, reductionPct: 87.9, encryptMs: 25.1 },
+];
+
+export const QR_V40_MAX_BYTES = 2953;
+
+export const MONOGRAPH_CHAPTERS = [
+  {
+    id: 'workspace',
+    index: 'Bab 01',
+    title: '14 perkakas lokal dengan kendali izin HITL',
+    body:
+      'Di Lontar CLI, setiap pembacaan berkas memakai paginasi aman (400 baris / 48 KiB), pencarian menghormati .gitignore dan .lontarignore, serta setiap suntingan disk menampilkan diff terpadu untuk Anda setujui sebelum ditulis secara atomik. Checkpoint /undo menyimpan keadaan sebelumnya secara lokal.',
+    detail: '9 perkakas baca + 5 perkakas tulis + klien MCP stdio (readOnlyHint).',
+  },
+  {
+    id: 'rag',
+    index: 'Bab 02',
+    title: 'Grounding dokumen SQLite FTS5 BM25',
+    body:
+      'Berkas PDF, DOCX, PPTX, XLSX, EPUB, kode sumber, hingga arsip ZIP terjaga dipecah ke basis data SQLite lokal dengan deduplikasi hash SHA-256. Pada korpus uji 20 berkas nyata (36.011 kata, 30 kueri), jendela baku 800 kata meraih 98,33% Recall@4 dengan latensi kueri FTS5 BM25 sebesar 0,061 ms.',
+    detail: '32,1x lebih cepat dibanding pemindaian leksikal, tanpa mengirim seluruh folder ke cloud.',
+  },
+  {
+    id: 'guard32k',
+    index: 'Bab 03',
+    title: 'Pemulihan batas konteks 32k dan auto-continue',
+    body:
+      'Banyak endpoint gratis membatasi jendela konteks di angka 32.768 token atau memutus keluaran panjang di tengah jawaban. Lontar memangkas keluaran perkakas lama sambil mempertahankan kepala dan ekornya, mem-parse batas token dari galat API, meringkas konteks secara otomatis, lalu menyambung keluaran hingga tuntas.',
+    detail: '20 dari 20 simulasi overflow 32k pulih otomatis dalam rata-rata 1,97 ms.',
+  },
+  {
+    id: 'sync',
+    index: 'Bab 04',
+    title: 'Pertukaran kunci luring lewat QR lontar1z.',
+    body:
+      'Tidak perlu membuat akun cloud untuk menyinkronkan 8 hingga 16 provider lintas perangkat. Lontar memampatkan konfigurasi dengan Deflate dan mengenkripsinya memakai PBKDF2-HMAC-SHA256 (210.000 iterasi) serta AES-256-GCM ber-PIN. Hasil untuk 16 provider hanya 575 karakter, siap dipindai langsung dari Android.',
+    detail: 'Hemat ukuran 79,2% sampai 87,9% dibanding format teks biasa lontar1.',
+  },
+];
+
+export const ECOSYSTEM_LEDGER = [
+  {
+    aspect: 'Peran utama',
+    cli: 'Ruang kerja penuh di terminal untuk ngoding, riset repositori panjang, grounding SQLite, dan perkakas MCP.',
+    web: 'Akses instan di browser tanpa instalasi untuk obrolan streaming, analisis berkas, antrean prompt, dan pembuat QR.',
+    android: 'Pendamping mobile native untuk membawa obrolan, lampiran, dan seluruh provider yang sudah Anda atur ke mana saja.',
+  },
+  {
+    aspect: 'Kunci API dan sinkronisasi',
+    cli: 'Atur lewat /provider, /custom, atau config.toml. Ekspor ke QR terminal lontar1z. maupun berkas .lontar terenkripsi.',
+    web: 'Atur semua provider dan endpoint kustom di browser, lalu ekspor ke QR lontar1z. atau berkas .lontar lewat WebCrypto.',
+    android: 'Khusus impor: pindai kamera QR portrait dari CLI/Web atau buka berkas .lontar ke EncryptedSharedPreferences.',
+  },
+  {
+    aspect: 'Dukungan berkas dan arsip',
+    cli: 'PDF, DOCX, PPTX, XLSX, EPUB, teks, kode, media (ffmpeg opsional), dan ZIP aman hingga 50 berkas / 2 MB.',
+    web: 'Teks, kode, gambar, PDF, DOCX, PPTX, XLSX, EPUB, dan ZIP aman langsung di browser tanpa unggah ke server Lontar.',
+    android: 'Teks, kode, gambar, audio, DOCX, PPTX, XLSX, EPUB, ZIP aman, serta visual PDF hingga 8 halaman.',
+  },
+  {
+    aspect: 'Jaringan, provider, dan luring',
+    cli: 'Semua 10 provider bawaan, endpoint OpenAI-compatible kustom, plus Ollama lokal 100% luring tanpa hambatan CORS.',
+    web: 'Semua provider yang mendukung CORS browser, plus jembatan lokal lontar serve bila ingin tersambung ke mesin Anda.',
+    android: 'OkHttp SSE native mendukung seluruh provider hasil impor termasuk DeepSeek dan endpoint kustom bebas CORS.',
+  },
+  {
+    aspect: 'Batasan jujur',
+    cli: 'Membutuhkan kenyamanan dasar memakai antarmuka terminal (TUI).',
+    web: 'Tidak mengeksekusi perintah shell lokal dan mengikuti kebijakan CORS browser pada sebagian endpoint.',
+    android: 'Sengaja tidak menyediakan input API key manual atau mode Build/Plan/Study agar penggunaan di ponsel tetap ringkas dan aman.',
+  },
+];
+
+export const INSTALL_TABS = [
   {
     id: 'unix',
     label: 'macOS & Linux',
-    note: 'Memasang binary ke ~/.local/bin/lontar dan memeriksa PATH shell Anda.',
-    command: 'curl -fsSL https://crootagent.github.io/install.sh | bash',
+    note: 'Memasang biner statis ke ~/.local/bin/lontar dan memeriksa PATH shell Anda.',
+    copyText: 'curl -fsSL https://crootagent.github.io/install.sh | bash',
+    snippet: `# Pasang biner Rust Lontar CLI
+curl -fsSL https://crootagent.github.io/install.sh | bash
+
+# Periksa kesehatan konfigurasi, SQLite, dan PATH
+lontar doctor
+
+# Mulai ruang kerja interaktif
+lontar`,
   },
   {
     id: 'windows',
     label: 'Windows PowerShell',
-    note: 'Mengunduh arsip zip x86_64 dan mengekstrak lontar.exe ke profil lokal.',
-    command: 'irm https://crootagent.github.io/install.ps1 | iex',
+    note: 'Mengunduh arsip x86_64 dan mengekstrak lontar.exe ke profil pengguna lokal.',
+    copyText: 'irm https://crootagent.github.io/install.ps1 | iex',
+    snippet: `# Jalankan di PowerShell Windows
+irm https://crootagent.github.io/install.ps1 | iex
+
+# Verifikasi instalasi
+lontar --version
+lontar doctor`,
   },
   {
     id: 'cargo',
-    label: 'Cargo Toolchain',
-    note: 'Kompilasi langsung dari kode sumber Rust di sistem Anda.',
-    command: 'cargo install --git https://github.com/CRootAgent/crootagent.git',
+    label: 'Cargo (Sumber)',
+    note: 'Kompilasi langsung dari kode sumber Rust di repositori GitHub resmi.',
+    copyText: 'cargo install --git https://github.com/CRootAgent/crootagent.git',
+    snippet: `# Kompilasi dari sumber dengan Rust toolchain
+cargo install --git https://github.com/CRootAgent/crootagent.git
+
+# Jalankan langsung
+lontar`,
+  },
+  {
+    id: 'daily',
+    label: 'Perintah Harian',
+    note: 'Perintah utama di dalam TUI dan shell setelah Lontar terpasang.',
+    copyText: 'lontar doctor && lontar usage --days 7',
+    snippet: `lontar                           # Buka TUI interaktif (Build, Plan, Study)
+lontar "Audit alur auth di src/" # Eksekusi satu perintah langsung
+/provider                        # Atur API key gratis atau Ollama lokal
+/custom nama https://.../v1      # Tambah endpoint OpenAI-compatible
+/qr                              # Tampilkan QR lontar1z. untuk Android
+/queue edit 1 <teks baru>        # Sunting prompt di antrean saat bekerja
+lontar usage --days 7            # Pantau pemakaian token lokal
+lontar study-guide / prd         # Bangun dokumen dari berkas SQLite`,
   },
 ];
 
-export const ARCHITECTURE_STAGES = [
+export const LONTAR_FAQS = [
   {
-    step: '01',
-    title: '12 Tool Lokal, Web, dan Media Bawaan',
-    summary:
-      'Semua tool dieksekusi langsung dari satu binary Rust tanpa runtime tambahan atau jembatan skrip terpisah.',
-    tools: [
-      'read_file',
-      'write_file',
-      'edit_file',
-      'list_dir',
-      'grep_search',
-      'find_files',
-      'run_command',
-      'web_search',
-      'web_fetch',
-      'media_inspect',
-      'media_probe',
-      'media_process',
-    ],
+    q: 'Apakah Lontar memungut biaya langganan?',
+    a: 'Tidak. Seluruh ekosistem Lontar berlisensi GNU GPL-3.0. Anda membawa kunci API gratis milik sendiri (Groq, Gemini, OpenRouter, SambaNova, Mistral, GitHub Models, atau endpoint kustom) maupun menjalankan model lokal secara penuh di Ollama.',
   },
   {
-    step: '02',
-    title: 'Routing Multi-Provider & Endpoint Kustom',
-    summary:
-      'Mendukung Groq, Gemini, OpenRouter, DeepSeek, GitHub Models, SambaNova, Mistral, Ollama lokal, OpenAI, Anthropic, serta endpoint OpenAI-compatible lewat /custom dan panduan URL lewat /guide.',
-    tools: [],
+    q: 'Bagaimana Lontar menangani API dengan batas konteks 32.000 token?',
+    a: 'Lontar memangkas keluaran perkakas lama sembari menjaga bagian awal dan akhir yang penting, menurunkan ambang ringkasan otomatis mengikuti kapasitas model, dan saat galat batas konteks terjadi, Lontar meringkas riwayat lalu mengulang permintaan secara otomatis.',
   },
   {
-    step: '03',
-    title: 'Pencarian Web Multi-Engine Gratis + Grounding SQLite',
-    summary:
-      'Tool web_search dan web_fetch berjalan memakai fallback Brave, GitHub, Wikipedia, serta Jina Reader tanpa wajib API key berbayar, sementara dokumen lokal dipecah dan disimpan dalam SQLite.',
-    tools: [],
+    q: 'Apakah obrolan, dokumen, dan API key saya melewati server Lontar?',
+    a: 'Tidak. Lontar tidak punya server akun ataupun proxy obrolan. Semua permintaan pergi langsung dari perangkat Anda ke penyedia API yang Anda pilih, dan seluruh berkas tersimpan lokal di SQLite (CLI), browser (Web), atau Room serta EncryptedSharedPreferences (Android).',
   },
   {
-    step: '04',
-    title: 'Proteksi Konfigurasi & Kendali Izin HITL',
-    summary:
-      'Pemilihan izin Default, Request Review, Auto, hingga Turbo dilengkapi tampilan diff saat konfirmasi edit serta penyimpanan atomik config.toml dengan cadangan .bak otomatis.',
-    tools: [],
+    q: 'Di mana CrootJS dipakai di ekosistem Lontar?',
+    a: 'Halaman ini dan Lontar Web Console memakai modul ES CrootJS (crootjs/lib@0.0.28) untuk mengambil metadata JSON rilis GitHub, mendeteksi perangkat pengguna, menampilkan notifikasi toast, serta mengelola pembungkus penyimpanan lokal browser.',
   },
 ];
 
-export const CLI_REFERENCES = [
-  {
-    cmd: 'lontar',
-    desc: 'Buka TUI interaktif dengan tiga mode kerja (Build, Plan, Study).',
-  },
-  {
-    cmd: 'lontar "Periksa bug di src/main.rs"',
-    desc: 'Jalankan tugas satu perintah langsung dari shell.',
-  },
-  {
-    cmd: '/provider & /custom <nama> <base_url>',
-    desc: 'Hubungkan provider AI bawaan atau endpoint OpenAI-compatible baru.',
-  },
-  {
-    cmd: '/export-keys & lontar config export --qr',
-    desc: 'Ekspor paket terenkripsi lontar1. beserta QR code terminal untuk dipindai langsung dari Android.',
-  },
-  {
-    cmd: 'lontar doctor & lontar update',
-    desc: 'Diagnosa environment lokal (config, DB, ffmpeg) dan cek versi rilis GitHub terbaru.',
-  },
-  {
-    cmd: '/models & /guide url',
-    desc: 'Sinkronkan daftar model live, pin Recent, atau lihat format Base URL.',
-  },
-  {
-    cmd: 'lontar study-guide / prd / tasklist',
-    desc: 'Hasilkan dokumen belajar, PRD, atau daftar tugas dari berkas terindeks.',
-  },
-  {
-    cmd: 'lontar session list',
-    desc: 'Tampilkan dan lanjutkan riwayat percakapan yang tersimpan lokal.',
-  },
+export const FALLBACK_CLI_ASSETS = [
+  { osLabel: 'macOS Apple Silicon (arm64)', name: 'lontar-macos-arm64.tar.gz', size: 4960637, url: RELEASES_PAGE },
+  { osLabel: 'macOS Intel (x86_64)', name: 'lontar-macos-x86_64.tar.gz', size: 5205841, url: RELEASES_PAGE },
+  { osLabel: 'Linux (x86_64)', name: 'lontar-linux-x86_64.tar.gz', size: 5539094, url: RELEASES_PAGE },
+  { osLabel: 'Windows (x86_64)', name: 'lontar-windows-x86_64.zip', size: 4913736, url: RELEASES_PAGE },
 ];
 
-export const ECOSYSTEM_PLATFORMS = [
-  {
-    id: 'cli',
-    name: 'Lontar CLI',
-    tag: 'Terminal Rust',
-    audience: 'Pengguna terminal & developer di laptop/desktop.',
-    repoUrl: 'https://github.com/CRootAgent/crootagent',
-    actionLabel: 'Lihat repo CLI',
-  },
-  {
-    id: 'web',
-    name: 'Lontar Web',
-    tag: 'Browser CrootJS',
-    audience: 'Pengguna yang tidak nyaman memakai CLI dan ingin akses langsung dari browser.',
-    repoUrl: 'https://crootagent.github.io/lontar/',
-    actionLabel: 'Buka Web App',
-  },
-  {
-    id: 'android',
-    name: 'Lontar Android',
-    tag: 'Aplikasi Mobile',
-    audience: 'Pengguna yang ingin membuka Lontar kapan saja langsung dari ponsel.',
-    repoUrl: 'https://github.com/CRootAgent/crootagent-mobile',
-    actionLabel: 'Lihat repo Android',
-  },
-];
-
-export const VERSION_COMPARISON_ROWS = [
-  {
-    aspect: 'Peran utama',
-    cli: 'Asisten coding & riset penuh langsung di workspace terminal lokal.',
-    web: 'Ruang chat streaming multi-provider, 12 bahasa & analisis berkas langsung di browser.',
-    android: 'Klien native mobile berfitur lengkap (streaming, mode kerja, lampiran & riwayat sesi) kapan saja dari HP.',
-  },
-  {
-    aspect: 'Pengaturan API key',
-    cli: 'Penuh: /provider, /custom, config.toml, serta ekspor/impor teks & QR ringkas lontar1z.',
-    web: 'Penuh di browser (localStorage), atur key/endpoint & buat QR ringkas atau berkas .lontar.',
-    android: 'Impor-saja: pindai QR portrait (lontar1z.) atau impor berkas .lontar dari CLI atau Web.',
-  },
-  {
-    aspect: 'Sinkronisasi akun',
-    cli: 'Tanpa login akun. Ekspor/impor paket & QR lontar1. (PBKDF2 + AES-256-GCM + PIN).',
-    web: 'Tanpa login akun. WebCrypto baca/tulis teks, QR code, berkas .lontar, dan backup sesi JSON.',
-    android: 'Tanpa login akun. Android EncryptedSharedPreferences + kunci biometrik & backup sesi JSON.',
-  },
-  {
-    aspect: 'Akses berkas & pemakaian token',
-    cli: 'Hemat token: tool terarah (baris, repo outline, grep, .docx/.pdf) dan indeks SQLite.',
-    web: 'Unggah manual teks/kode, .docx (murni browser), PDF, atau gambar (konfirmasi > 16.000 kar + /compact).',
-    android: 'Lampirkan teks/kode, .docx, gambar, atau PDF (<=4 hal visual) + konfirmasi > 16.000 kar & /compact.',
-  },
-  {
-    aspect: 'Dukungan provider & jaringan',
-    cli: 'Semua 10 provider bawaan + custom endpoint + Ollama lokal bebas CORS.',
-    web: 'Semua endpoint browser-CORS (DeepSeek & Ollama HTTP ditahan browser, tapi tetap ikut sinkronisasi).',
-    android: 'Native OkHttp: mendukung seluruh built-in termasuk DeepSeek & endpoint kustom bebas CORS.',
-  },
-  {
-    aspect: 'Streaming & keandalan jaringan',
-    cli: 'SSE streaming real-time, filter <think>, auto-failover & 12 bahasa.',
-    web: 'SSE streaming real-time, filter <think>, auto-failover provider CORS-ready, /models live & 12 bahasa.',
-    android: 'OkHttp SSE streaming real-time, auto-failover seluruh provider impor (termasuk DeepSeek), /models & 12 bahasa.',
-  },
-  {
-    aspect: 'Batasan utama',
-    cli: 'Antarmuka TUI/CLI menuntut familiaritas dasar menggunakan terminal.',
-    web: 'Perlu unggah berkas berulang jika konteks berbeda; tanpa eksekusi shell lokal.',
-    android: 'Import-only tanpa input API key/endpoint manual, ekspor QR, atau mode Build/Plan/Study.',
-  },
-];
-
-export const FAQ_ITEMS = [
-  {
-    q: 'Apakah Lontar butuh Node.js atau Python agar berjalan?',
-    a: 'Tidak. Lontar CLI dikompilasi menjadi satu executable Rust statis untuk Linux, macOS, dan Windows. Dukungan pemrosesan media hanya memanfaatkan ffmpeg apabila tersedia di sistem.',
-  },
-  {
-    q: 'Bagaimana cara memindahkan API key antar CLI, Web, dan Android tanpa login?',
-    a: 'Buat QR Code ringkas (lontar1z.) atau berkas .lontar memakai PIN di Lontar CLI (/qr atau lontar config export --qr) maupun Lontar Web (tab Sinkronisasi -> Buat QR & Salin), lalu pindai QR portrait dari Lontar Android.',
-  },
-  {
-    q: 'Bagaimana cara menyambungkan provider kustom seperti Hugging Face?',
-    a: 'Jalankan /custom huggingface https://router.huggingface.co/v1 di dalam TUI atau tambahkan di tab Endpoint Kustom pada Lontar Web. Pengaturan tersebut ikut terbawa di dalam paket lontar1. ke Android.',
-  },
-  {
-    q: 'Mengapa tidak dibuat versi aplikasi desktop GUI terpisah?',
-    a: 'Ekosistem Lontar dipusatkan pada tiga versi (CLI di terminal desktop, Web di browser, dan Android di ponsel) dengan satu protokol pertukaran kunci lontar1. agar ringkas dirawat dan dipakai lintas perangkat.',
-  },
-];
-
-export const HORIZONTAL_WORKFLOW_CARDS = [
-  {
-    step: '01',
-    tag: 'CLI & Terminal',
-    title: 'Tool Lokal dengan HITL Diff Guard',
-    body: 'Menyunting berkas secara bedah lewat edit_file multi-hunk, memindai repositori lewat repo_outline & grep_search yang menghormati .gitignore, serta meninjau diff sebelum menulis ke disk.',
-    metric: '12+ tool · /undo snapshot',
-  },
-  {
-    step: '02',
-    tag: 'Keandalan',
-    title: 'Auto-Failover & SSE Streaming',
-    body: 'Jawaban mengalir token demi token dengan pemisahan otomatis blok <think>. Jika provider terkena limit 429 atau kuota habis, permintaan pindah mulus ke penyedia cadangan.',
-    metric: '10 provider + endpoint kustom',
-  },
-  {
-    step: '03',
-    tag: 'Dokumen Lokal',
-    title: 'Pembaca .docx, PDF & Grounding SQLite',
-    body: 'CLI mengindeks PDF, kode, dan DOCX langsung ke SQLite BM25. Di Web, file .docx dibaca murni oleh browser memakai DecompressionStream tanpa mengirim file mentah ke server perantara.',
-    metric: 'Zero proxy server',
-  },
-  {
-    step: '04',
-    tag: 'Sinkronisasi',
-    title: 'Brankas Offline lontar1. Ber-PIN',
-    body: 'Kunci API dan custom endpoint dienkripsi PBKDF2-HMAC-SHA256 (210.000 iterasi) + AES-256-GCM sehingga aman dipindahkan dari CLI ke Web maupun Android tanpa perlu login akun cloud.',
-    metric: 'Enkripsi end-to-end lokal',
-  },
-  {
-    step: '05',
-    tag: 'Web Direct',
-    title: 'Ruang Kerja Browser Tanpa Server',
-    body: 'Berjalan sebagai aplikasi statis React + Vite + CrootJS. Mendukung /models live discovery, peringkasan /compact, 12 bahasa, serta konfirmasi pemakaian token untuk lampiran > 16.000 karakter.',
-    metric: '12 bahasa · mode Build/Plan/Study',
-  },
-  {
-    step: '06',
-    tag: 'Mobile Native',
-    title: 'Android Import-Only + Pindai QR Portrait & Biometrik',
-    body: 'Impor kredensial dari CLI/Web lewat kamera QR portrait (lontar1z.) atau berkas .lontar menuju EncryptedSharedPreferences, lengkap dengan kunci biometrik, Voice/TTS, kartu kode, Share Target, dan cadangan sesi JSON.',
-    metric: 'Android minSdk 26 · Jetpack Biometric & ZXing',
-  },
-];
-
-export const FALLBACK_ASSETS = [
-  {
-    osLabel: 'Linux (x86_64)',
-    name: 'lontar-linux-x86_64.tar.gz',
-    size: 5539094,
-    downloadUrl: `${RELEASES_PAGE}`,
-    shaUrl: null,
-  },
-  {
-    osLabel: 'macOS Apple Silicon (arm64)',
-    name: 'lontar-macos-arm64.tar.gz',
-    size: 4960637,
-    downloadUrl: `${RELEASES_PAGE}`,
-    shaUrl: null,
-  },
-  {
-    osLabel: 'macOS Intel (x86_64)',
-    name: 'lontar-macos-x86_64.tar.gz',
-    size: 5205841,
-    downloadUrl: `${RELEASES_PAGE}`,
-    shaUrl: null,
-  },
-  {
-    osLabel: 'Windows (x86_64)',
-    name: 'lontar-windows-x86_64.zip',
-    size: 4913736,
-    downloadUrl: `${RELEASES_PAGE}`,
-    shaUrl: null,
-  },
-];
-
-export const FALLBACK_MOBILE_ASSETS = [
-  {
-    osLabel: 'Android APK (Siap Pasang)',
-    name: 'lontar-v4.2.apk',
-    size: 8178892,
-    downloadUrl: `${MOBILE_RELEASES_PAGE}`,
-    shaUrl: null,
-  },
+export const FALLBACK_ANDROID_ASSETS = [
+  { osLabel: 'Android APK (Siap Pasang)', name: 'lontar-v4.2.apk', size: 8178892, url: MOBILE_RELEASES_PAGE },
 ];

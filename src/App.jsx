@@ -1,25 +1,29 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
-import { MotionConfig } from 'motion/react';
-import { Globals as SpringGlobals } from '@react-spring/web';
+import { MotionConfig, motion, useReducedMotion } from 'motion/react';
+import IntroCurtain from './components/IntroCurtain';
 import Navbar from './components/Navbar';
-import HeroStage from './components/HeroStage';
-import InteractiveDemoSection from './components/InteractiveDemoSection';
-import ArchitectureSection from './components/ArchitectureSection';
-import HorizontalShowcaseSection from './components/HorizontalShowcaseSection';
-import ComparisonSection from './components/ComparisonSection';
-import ReleaseSection from './components/ReleaseSection';
-import CommandReference from './components/CommandReference';
+import SectionRail from './components/SectionRail';
+import HeroCakepan from './components/HeroCakepan';
+import BenchmarkStage from './components/BenchmarkStage';
+import ManuscriptWalkthrough from './components/ManuscriptWalkthrough';
+import PlatformLedger from './components/PlatformLedger';
+import PrivacyMonolith from './components/PrivacyMonolith';
+import InstallHub from './components/InstallHub';
 import Footer from './components/Footer';
+import { EASE_OUT } from './components/Reveal';
 import { API_LATEST_RELEASE, API_MOBILE_RELEASE } from './data/lontar';
 import { crootGetJSON, crootIsMobile, crootToast } from './lib/croot';
 import { detectUserOS } from './lib/platform';
+import { initSmoothScroll, setScrollLocked, smoothScrollTo } from './lib/smoothScroll';
 
 const LegalModal = lazy(() => import('./components/LegalModal'));
+
+const OBSERVED_SECTIONS = ['top', 'uji', 'arsitektur', 'ekosistem', 'privasi', 'pasang'];
 
 const INITIAL_RELEASE = {
   status: 'loading',
   tagName: 'v4.2',
-  dateLabel: '8 Desember 2026',
+  dateLabel: 'Desember 2026',
   assets: [],
   message: '',
 };
@@ -31,7 +35,7 @@ function formatReleaseDate(rawDate) {
         month: 'long',
         day: 'numeric',
       })
-    : '8 Desember 2026';
+    : 'Desember 2026';
 }
 
 export default function App() {
@@ -40,16 +44,45 @@ export default function App() {
   const [mobileReleaseState, setMobileReleaseState] = useState(INITIAL_RELEASE);
   const [liveNotice, setLiveNotice] = useState('');
   const [legalModal, setLegalModal] = useState({ open: false, tab: 'privacy' });
+  const [introOpen, setIntroOpen] = useState(true);
+  const [activeSection, setActiveSection] = useState('top');
+  const reduced = useReducedMotion();
 
-  // Sync @react-spring/web global reduced motion preference
+  // Initialize Lenis inertial smooth scroll synced with GSAP ScrollTrigger
   useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const syncSpring = () => {
-      SpringGlobals.assign({ skipAnimation: mq.matches });
-    };
-    syncSpring();
-    mq.addEventListener('change', syncSpring);
-    return () => mq.removeEventListener('change', syncSpring);
+    const cleanup = initSmoothScroll();
+    return cleanup;
+  }, []);
+
+  // Lock page smooth scroll while IntroCurtain or LegalModal is open
+  useEffect(() => {
+    setScrollLocked(introOpen || legalModal.open);
+  }, [introOpen, legalModal.open]);
+
+  // Track active section in viewport for Navbar underline & right archival SectionRail
+  useEffect(() => {
+    const elements = OBSERVED_SECTIONS.map((id) => document.getElementById(id)).filter(Boolean);
+    if (elements.length === 0) return undefined;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible.length > 0 && visible[0].target.id) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      { rootMargin: '-28% 0px -48% 0px', threshold: [0.1, 0.25, 0.5] }
+    );
+
+    elements.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
+  const handleReplayIntro = useCallback(() => {
+    smoothScrollTo(0, 0);
+    setIntroOpen(true);
   }, []);
 
   // Detect client platform via CrootJS useragent module
@@ -88,17 +121,17 @@ export default function App() {
         setReleaseState({
           status: 'error',
           tagName: 'v4.2',
-          dateLabel: '8 Desember 2026',
+          dateLabel: 'Desember 2026',
           assets: [],
           message:
-            (data && data.message) || 'API GitHub Releases tidak tersedia atau terkena batas laju.',
+            (data && data.message) || 'GitHub Releases API sedang terbatas atau tidak merespons.',
         });
       }
     } else {
       setReleaseState({
         status: 'error',
         tagName: 'v4.2',
-        dateLabel: '8 Desember 2026',
+        dateLabel: 'Desember 2026',
         assets: [],
         message: 'Gagal menghubungi GitHub Releases API.',
       });
@@ -118,17 +151,16 @@ export default function App() {
         setMobileReleaseState({
           status: 'error',
           tagName: 'v4.2',
-          dateLabel: '8 Desember 2026',
+          dateLabel: 'Desember 2026',
           assets: [],
-          message:
-            (data && data.message) || 'Rilis APK GitHub belum merespons.',
+          message: (data && data.message) || 'Rilis APK GitHub belum merespons.',
         });
       }
     } else {
       setMobileReleaseState({
         status: 'error',
         tagName: 'v4.2',
-        dateLabel: '8 Desember 2026',
+        dateLabel: 'Desember 2026',
         assets: [],
         message: 'Gagal mengambil rilis APK dari GitHub API.',
       });
@@ -182,43 +214,59 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <IntroCurtain open={introOpen} onComplete={() => setIntroOpen(false)} />
+
       <a href="#main-content" className="skip-link">
         Lewati navigasi menuju konten utama
       </a>
 
-      <div className="sr-only" aria-live="polite">
+      <div className="sr-only" aria-live="polite" aria-atomic="true">
         {liveNotice}
       </div>
 
-      <Navbar version={releaseState.tagName} />
+      <Navbar version={releaseState.tagName} activeSection={activeSection} />
+      <SectionRail activeSection={activeSection} />
 
-      <main id="main-content">
-        <HeroStage
+      <motion.main
+        id="main-content"
+        tabIndex={-1}
+        initial={reduced ? false : { transform: 'scale(0.985)' }}
+        animate={
+          reduced || !introOpen
+            ? { transform: 'scale(1)' }
+            : { transform: 'scale(0.985)' }
+        }
+        transition={{ duration: 0.65, ease: EASE_OUT }}
+        style={{ transformOrigin: 'center top' }}
+      >
+        <HeroCakepan
           userOS={userOS}
-          release={releaseState}
           matchedAsset={matchedAsset}
+          introDone={!introOpen}
           onCopyCommand={handleCopyCommand}
         />
 
-        <InteractiveDemoSection />
+        <BenchmarkStage />
 
-        <ArchitectureSection />
+        <ManuscriptWalkthrough />
 
-        <HorizontalShowcaseSection />
+        <PlatformLedger />
 
-        <ComparisonSection />
+        <PrivacyMonolith onOpenLegal={(tab) => setLegalModal({ open: true, tab: tab || 'privacy' })} />
 
-        <ReleaseSection
+        <InstallHub
           releaseState={releaseState}
           mobileReleaseState={mobileReleaseState}
           onRetryFetch={fetchRelease}
           onCopyCommand={handleCopyCommand}
         />
+      </motion.main>
 
-        <CommandReference onCopyCommand={handleCopyCommand} />
-      </main>
-
-      <Footer onOpenLegal={(tab) => setLegalModal({ open: true, tab: tab || 'privacy' })} />
+      <Footer
+        version={releaseState.tagName}
+        onOpenLegal={(tab) => setLegalModal({ open: true, tab: tab || 'privacy' })}
+        onReplayIntro={handleReplayIntro}
+      />
 
       <Suspense fallback={null}>
         <LegalModal

@@ -1,90 +1,102 @@
-/*! hallmark: custom | antislop: during | ground: carbon-ash | ink: crisp-cream | accent: coral-sand | palette: synced across ecosystem */
+/*! Lontar "Naskah Lontar Siang" & "Jelaga Kemiri" Design Tokens (WCAG AA Verified) */
 
-:root {
-  /* Surfaces: Neutral Carbon Ash (no brown or green cast) */
-  --color-paper: #111215;         /* BG_CANVAS rgb(17, 18, 21) */
-  --color-paper-2: #181A1F;       /* BG_CARD rgb(24, 26, 31) */
-  --color-paper-3: #22252C;       /* elevated charcoal surface */
-  --color-paper-code: #0B0C0E;    /* deep obsidian code inset */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
 
-  /* Ink: Clean Cream & Cool Neutral Slate */
-  --color-ink: #F5F3EE;           /* TEXT_PRIMARY rgb(245, 243, 238) - 16.89:1 on paper */
-  --color-ink-2: #C9CBD1;         /* secondary ink - 10.73:1 on paper-2 */
-  --color-muted: #9AA0AC;         /* muted label ink - 6.63:1 on paper-2 */
+  /* Core Palette: Sun-dried Palm Leaf, Charred Candlenut Ink, Smoked Teak */
+  --canvas: #F3E9D6;
+  --surface: #FAF4E8;
+  --sunken: #E7D9BE;
+  --ink: #19120B;
+  --ink-2: #4A3A2B;
+  --muted: #614F3D;
+  --muted-sunken: #5A4938;
 
-  /* Borders & Interactive Controls */
-  --color-rule: #2C3039;          /* BORDER_SUBTLE rgb(44, 48, 57) */
-  --color-control-border: #4D5361;/* interactive frame */
+  /* Inverted Kropak Jati (Smoked Teakwood Stage) */
+  --teak: #20160E;
+  --teak-surface: #302217;
+  --teak-border: #7A634C;
+  --teak-ink: #F5ECE0;
+  --teak-ink-2: #D8C9B1;
+  --teak-accent: #E58B5B;
+  --teak-positive: #7FD4AD;
 
-  /* Accent: Soft Coral Sand & Warm Cream */
-  --color-accent: #F2917B;        /* primary coral - 7.55:1 on paper-2, dark ink 8.13:1 on accent */
-  --color-accent-hover: #F9AA97;
-  --color-accent-ink: #111215;
-  --color-accent-wash: #261B1A;
-  --color-amber: #E5C79C;         /* sand-cream secondary highlight - 10.76:1 */
-  --color-danger: #F87171;
-  --color-danger-border: #7F3D39;
-  --color-danger-wash: #291618;
+  /* Single Deliberate Accent: Oxidized Jati-Terracotta */
+  --accent: #8E3B1F;
+  --accent-hover: #722D16;
+  --accent-ink: #FAF4E8;
+  --accent-tint: rgba(142, 59, 31, 0.11);
 
-  /* Functional CLI Mode Badges */
-  --color-build: #38BDF8;
-  --color-plan: #FBBF24;
-  --color-study: #4ADE80;
+  /* Semantic Status & Accessible Borders (WCAG 1.4.11 >= 3:1) */
+  --positive: #1B5E42;
+  --positive-tint: rgba(27, 94, 66, 0.10);
+  --border: rgba(74, 58, 43, 0.24);
+  --border-subtle: rgba(74, 58, 43, 0.14);
+  --border-ui: #7A654D;
+  --cord: #8E3B1F;
 
-  /* Self-hosted Font Stacks */
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-body: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Grounded Elevation (reserved for stacked Cakepan leaves & dialog) */
+  --shadow-leaf: 0 14px 32px rgba(25, 18, 11, 0.11), 0 2px 6px rgba(25, 18, 11, 0.08);
+  --shadow-modal: 0 24px 64px rgba(25, 18, 11, 0.28);
 
-  /* Scale */
-  --text-xs: 0.78rem;
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: 1.125rem;
-  --text-title: 1.35rem;
-  --text-h2: clamp(1.65rem, 2.8vw, 2.35rem);
-  --text-display: clamp(2.15rem, 4.4vw, 3.35rem);
+  /* Typography */
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Radii & Geometry */
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
+  /* Deliberate Radius Hierarchy (R-11) */
+  --radius-plate: 3px;
+  --radius-slab: 2px;
   --radius-pill: 999px;
 
-  /* Layout Measure */
-  --container-max: 1180px;
-  --gutter: clamp(1rem, 3vw, 2rem);
+  /* Layout Rhythm & Measure */
+  --inset: clamp(18px, 4vw, 48px);
+  --max-w: 1240px;
+  --header-h: 64px;
 
-  /* Motion */
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-micro: 240ms;
-  --dur-ui: 380ms;
-  --dur-calm: 560ms;
+  /* Emil Kowalski Precision Easing Curves */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease: var(--ease-out);
 }
 
-:root[data-theme="light"] {
-  --color-paper: #FAF7F2;
-  --color-paper-2: #FFFFFF;
-  --color-paper-3: #EFE9DE;
-  --color-paper-code: #F4EFE7;
+:root[data-theme="dark"] {
+  color-scheme: dark;
 
-  --color-ink: #181715;
-  --color-ink-2: #3F3C36;
-  --color-muted: #69645A;
+  /* Core Palette: Charred Candlenut Soot, Illuminated Parchment */
+  --canvas: #140F0A;
+  --surface: #1E1710;
+  --sunken: #281F16;
+  --ink: #F3E9D6;
+  --ink-2: #D4C4AA;
+  --muted: #B19E83;
+  --muted-sunken: #B19E83;
 
-  --color-rule: #E0D8CA;
-  --color-control-border: #C7BCAE;
+  /* Inverted Sunlit Palm Parchment Stage */
+  --teak: #EFE2CB;
+  --teak-surface: #FBF5E9;
+  --teak-border: #7A654D;
+  --teak-ink: #19120B;
+  --teak-ink-2: #4A3A2B;
+  --teak-accent: #8E3B1F;
+  --teak-positive: #1B5E42;
 
-  --color-accent: #C85A42;
-  --color-accent-hover: #B04832;
-  --color-accent-ink: #FFFFFF;
-  --color-accent-wash: #FCECE8;
-  --color-amber: #8F6022;
-  --color-danger: #DC2626;
-  --color-danger-border: #FCA5A5;
-  --color-danger-wash: #FEF2F2;
+  /* Single Deliberate Accent: Warm Carved Copper */
+  --accent: #E08354;
+  --accent-hover: #ECA078;
+  --accent-ink: #140F0A;
+  --accent-tint: rgba(224, 131, 84, 0.14);
 
-  --color-build: #0284C7;
-  --color-plan: #B45309;
-  --color-study: #15803D;
+  /* Semantic Status & Accessible Borders (WCAG 1.4.11 >= 3:1) */
+  --positive: #7AD0A8;
+  --positive-tint: rgba(122, 208, 168, 0.12);
+  --border: rgba(212, 196, 170, 0.22);
+  --border-subtle: rgba(212, 196, 170, 0.12);
+  --border-ui: #87735B;
+  --cord: #E08354;
+
+  --shadow-leaf: 0 18px 40px rgba(0, 0, 0, 0.48), 0 2px 8px rgba(0, 0, 0, 0.32);
+  --shadow-modal: 0 28px 72px rgba(0, 0, 0, 0.65);
 }

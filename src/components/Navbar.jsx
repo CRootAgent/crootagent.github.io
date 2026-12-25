@@ -1,66 +1,54 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
-import { REPO_PAGE } from '../data/lontar';
+import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 'motion/react';
+import { WEB_APP_URL } from '../data/lontar';
+import { smoothScrollTo } from '../lib/smoothScroll';
+import Magnetic from './Magnetic';
+import { EASE_DRAWER, EASE_OUT, SPRING_TAB } from './Reveal';
 
 const NAV_ITEMS = [
-  { href: '#unduh', label: 'Instalasi' },
-  { href: '#demo', label: 'Demo' },
-  { href: '#arsitektur', label: 'Arsitektur' },
-  { href: '#versi', label: 'Versi' },
-  { href: '#rilis', label: 'Rilis' },
+  { id: 'uji', href: '#uji', label: 'Pengujian' },
+  { id: 'arsitektur', href: '#arsitektur', label: 'Arsitektur' },
+  { id: 'ekosistem', href: '#ekosistem', label: 'Ekosistem' },
+  { id: 'pasang', href: '#pasang', label: 'Pasang' },
 ];
-const WEB_APP_URL = 'https://crootagent.github.io/lontar/';
 
 function getInitialTheme() {
   if (typeof document !== 'undefined' && document.documentElement.dataset.theme) {
     return document.documentElement.dataset.theme;
   }
-  if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: light)')?.matches) {
-    return 'light';
-  }
-  return 'dark';
+  return 'light';
 }
 
-function ThemeIcon({ theme }) {
-  if (theme === 'light') {
-    return (
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-      </svg>
-    );
-  }
-  return (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <circle cx="12" cy="12" r="4" />
-      <line x1="12" y1="2" x2="12" y2="4" />
-      <line x1="12" y1="20" x2="12" y2="22" />
-      <line x1="4.93" y1="4.93" x2="6.34" y2="6.34" />
-      <line x1="17.66" y1="17.66" x2="19.07" y2="19.07" />
-      <line x1="2" y1="12" x2="4" y2="12" />
-      <line x1="20" y1="12" x2="22" y2="12" />
-      <line x1="6.34" y1="17.66" x2="4.93" y2="19.07" />
-      <line x1="19.07" y1="4.93" x2="17.66" y2="6.34" />
-    </svg>
-  );
-}
-
-export default function Navbar({ version }) {
+export default function Navbar({ version, activeSection }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [theme, setTheme] = useState(getInitialTheme);
+  const [scrolled, setScrolled] = useState(false);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const cordScaleX = useSpring(scrollYProgress, { stiffness: 190, damping: 28, restDelta: 0.001 });
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 14);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const toggleTheme = () => {
     const next = theme === 'light' ? 'dark' : 'light';
     setTheme(next);
     document.documentElement.dataset.theme = next;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', next === 'dark' ? '#140F0A' : '#F3E9D6');
     try {
-      localStorage.setItem('lontar_theme', next);
+      localStorage.setItem('lontar_theme_v2', next);
     } catch {
-      // Ignore storage failures
+      // Ignore private browsing storage error
     }
   };
 
   useEffect(() => {
-    if (!menuOpen) return;
+    if (!menuOpen) return undefined;
     const onKeyDown = (e) => {
       if (e.key === 'Escape') setMenuOpen(false);
     };
@@ -68,68 +56,132 @@ export default function Navbar({ version }) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [menuOpen]);
 
+  const handleNavClick = (e, href) => {
+    e.preventDefault();
+    setMenuOpen(false);
+    smoothScrollTo(href === '#top' ? 0 : href, -64);
+  };
+
   return (
-    <header className="site-header">
-      <div className="container header-inner">
-        <a href="#top" className="brand-link" aria-label="Beranda Lontar CLI">
-          <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
-            <path d="M6 5h4v16.5h10V25H4V21.5h2V5z" fill="#F2917B" />
-            <path d="M16 9l7.5 6.5L16 22l-2.4-2.4 4.8-4.1-4.8-4.1L16 9z" fill="#F2917B" />
-            <rect x="24.5" y="21.5" width="3.5" height="3.5" rx="0.8" fill="currentColor" opacity="0.72" />
+    <header className={`l-header ${scrolled ? 'is-scrolled' : ''}`}>
+      <div className="l-wrap l-header-inner">
+        <a
+          href="#top"
+          className="l-brand"
+          aria-label="Lontar, kembali ke atas"
+          onClick={(e) => handleNavClick(e, '#top')}
+        >
+          <svg
+            className="l-brand-mark"
+            viewBox="0 0 32 32"
+            width="30"
+            height="30"
+            aria-hidden="true"
+          >
+            <rect width="32" height="32" rx="4" fill="var(--teak)" />
+            <rect
+              x="3"
+              y="4"
+              width="26"
+              height="24"
+              rx="2"
+              fill="none"
+              stroke="var(--teak-accent)"
+              strokeWidth="1.2"
+            />
+            <circle cx="7" cy="16" r="1.4" fill="var(--teak-accent)" />
+            <circle cx="25" cy="16" r="1.4" fill="var(--teak-accent)" />
+            <path d="M11 9.5h2.6v10.4h7.4v2.6H11V9.5z" fill="var(--teak-ink)" />
+            <path
+              className="l-brand-nib"
+              d="M18.2 10.5l4.2 3.5-4.2 3.5-1.5-1.6 2.3-1.9-2.3-1.9 1.5-1.6z"
+              fill="var(--teak-accent)"
+            />
           </svg>
-          <span>Lontar</span>
-          <span className="brand-version tabular">{version}</span>
+          <span className="l-brand-name">Lontar</span>
+          <span className="l-brand-ver tabular">{version}</span>
         </a>
 
-        <nav className="desktop-nav" aria-label="Navigasi utama">
-          {NAV_ITEMS.map((item) => (
-            <a key={item.href} href={item.href} className="nav-link">
-              {item.label}
-            </a>
-          ))}
-          <a
-            href={WEB_APP_URL}
-            className="btn btn-primary nav-web-cta"
-          >
-            Buka Web
-          </a>
-          <button
-            type="button"
-            className="theme-toggle-btn"
-            aria-label={theme === 'light' ? 'Ganti ke tema gelap' : 'Ganti ke tema terang'}
-            title={theme === 'light' ? 'Ganti ke tema gelap' : 'Ganti ke tema terang'}
-            onClick={toggleTheme}
-          >
-            <ThemeIcon theme={theme} />
-          </button>
-          <a
-            href={REPO_PAGE}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-secondary"
-          >
-            GitHub
-          </a>
+        <nav className="l-nav" aria-label="Navigasi utama">
+          {NAV_ITEMS.map((item) => {
+            const active = activeSection === item.id;
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                className={`l-nav-link ${active ? 'is-current' : ''}`}
+                onClick={(e) => handleNavClick(e, item.href)}
+              >
+                <span>{item.label}</span>
+                {active && (
+                  <motion.span
+                    layoutId="nav-active-underline"
+                    className="l-nav-underline"
+                    aria-hidden="true"
+                    transition={reduced ? { duration: 0.14 } : SPRING_TAB}
+                  />
+                )}
+              </a>
+            );
+          })}
         </nav>
 
-        <div className="mobile-header-actions">
-          <a href={WEB_APP_URL} className="btn btn-primary mobile-web-pill">
-            Web
-          </a>
+        <div className="l-header-actions">
           <button
             type="button"
-            className="theme-toggle-btn mobile-theme-btn"
-            aria-label={theme === 'light' ? 'Ganti ke tema gelap' : 'Ganti ke tema terang'}
+            className="l-theme-btn"
             onClick={toggleTheme}
+            aria-label={theme === 'light' ? 'Ganti ke tema gelap Jelaga' : 'Ganti ke tema terang Lontar'}
+            aria-pressed={theme === 'dark'}
           >
-            <ThemeIcon theme={theme} />
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.svg
+                key={theme}
+                width="16"
+                height="16"
+                viewBox="0 0 20 20"
+                fill="none"
+                aria-hidden="true"
+                initial={reduced ? { opacity: 0 } : { opacity: 0, transform: 'rotate(-28deg) scale(0.9)' }}
+                animate={reduced ? { opacity: 1 } : { opacity: 1, transform: 'rotate(0deg) scale(1)' }}
+                exit={reduced ? { opacity: 0 } : { opacity: 0, transform: 'rotate(28deg) scale(0.9)' }}
+                transition={{ duration: 0.18, ease: EASE_OUT }}
+              >
+                {theme === 'light' ? (
+                  <path
+                    d="M15.8 12.6A6.5 6.5 0 0 1 7.4 4.2a6.6 6.6 0 1 0 8.4 8.4z"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                    strokeLinejoin="round"
+                  />
+                ) : (
+                  <>
+                    <circle cx="10" cy="10" r="3.6" stroke="currentColor" strokeWidth="1.7" />
+                    <path
+                      d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                    />
+                  </>
+                )}
+              </motion.svg>
+            </AnimatePresence>
+            <span className="l-theme-label">{theme === 'light' ? 'Jelaga' : 'Siang'}</span>
           </button>
+
+          <Magnetic strength={4} className="l-header-cta">
+            <a href={WEB_APP_URL} className="l-btn l-btn-primary l-btn-sm">
+              Buka Web Console
+            </a>
+          </Magnetic>
+
           <button
             type="button"
-            className="mobile-menu-btn"
+            className="l-menu-btn"
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-drawer"
-            onClick={() => setMenuOpen((prev) => !prev)}
+            onClick={() => setMenuOpen((open) => !open)}
           >
             <span>{menuOpen ? 'Tutup' : 'Menu'}</span>
           </button>
@@ -138,45 +190,47 @@ export default function Navbar({ version }) {
 
       <AnimatePresence>
         {menuOpen && (
-          <motion.div
+          <motion.nav
             id="mobile-nav-drawer"
-            className="mobile-drawer"
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+            className="l-mobile-drawer"
+            aria-label="Navigasi seluler"
+            initial={reduced ? { opacity: 0 } : { opacity: 0, transform: 'translateY(-8px)' }}
+            animate={reduced ? { opacity: 1 } : { opacity: 1, transform: 'translateY(0px)' }}
+            exit={reduced ? { opacity: 0 } : { opacity: 0, transform: 'translateY(-8px)' }}
+            transition={{ duration: 0.22, ease: EASE_DRAWER }}
           >
-            <nav className="mobile-drawer-nav" aria-label="Navigasi seluler">
-              <a
-                href={WEB_APP_URL}
-                className="btn btn-primary"
-                onClick={() => setMenuOpen(false)}
+            {NAV_ITEMS.map((item, idx) => (
+              <motion.a
+                key={item.href}
+                href={item.href}
+                className="l-nav-link"
+                onClick={(e) => handleNavClick(e, item.href)}
+                initial={reduced ? { opacity: 0 } : { opacity: 0, transform: 'translateX(-8px)' }}
+                animate={reduced ? { opacity: 1 } : { opacity: 1, transform: 'translateX(0px)' }}
+                transition={{ duration: 0.2, delay: reduced ? 0 : idx * 0.04, ease: EASE_OUT }}
               >
-                Buka Lontar Web
-              </a>
-              {NAV_ITEMS.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className="nav-link"
-                  onClick={() => setMenuOpen(false)}
-                >
-                  {item.label}
-                </a>
-              ))}
-              <a
-                href={REPO_PAGE}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-secondary"
-                onClick={() => setMenuOpen(false)}
-              >
-                GitHub
-              </a>
-            </nav>
-          </motion.div>
+                <span>{item.label}</span>
+              </motion.a>
+            ))}
+            <a
+              href={WEB_APP_URL}
+              className="l-btn l-btn-primary"
+              style={{ marginTop: 8 }}
+              onClick={() => setMenuOpen(false)}
+            >
+              Buka Web Console
+            </a>
+          </motion.nav>
         )}
       </AnimatePresence>
+
+      {!reduced && (
+        <motion.div
+          className="l-header-cord"
+          aria-hidden="true"
+          style={{ scaleX: cordScaleX }}
+        />
+      )}
     </header>
   );
 }

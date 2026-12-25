@@ -1,23 +1,32 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lontar: Agen Terminal Rust untuk Kode dan Dokumen Lokal</title>
-  <meta name="description" content="Lontar adalah asisten coding terminal, klien web browser, dan aplikasi Android open-source dengan routing multi-provider, pembaca DOCX/PDF, dan sinkronisasi terenkripsi lontar1..">
+  <title>Lontar: Asisten AI Lokal untuk Terminal, Web, dan Android</title>
+  <meta name="description" content="Lontar menyatukan agen AI terminal Rust (4,27 ms startup), Web Console berbasis CrootJS, dan klien Android tanpa server perantara dengan sinkronisasi QR terenkripsi lontar1z.">
+  <meta name="theme-color" content="#F3E9D6">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <script>
-    (function(){try{var t=localStorage.getItem('lontar_theme');if(!t&&window.matchMedia('(prefers-color-scheme: light)').matches)t='light';if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();
+    (function () {
+      try {
+        var saved = localStorage.getItem('lontar_theme_v2');
+        var theme = saved === 'dark' || saved === 'light' ? saved : 'light';
+        document.documentElement.dataset.theme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#140F0A' : '#F3E9D6');
+      } catch (e) {}
+    })();
   </script>
 </head>
 <body>
   <div id="root"></div>
   <noscript>
-    <div class="noscript-fallback">
+    <div style="max-width:680px;margin:48px auto;padding:24px;font-family:system-ui,sans-serif;color:#19120B;background:#F3E9D6;">
       <h1>Lontar CLI</h1>
       <p>Pasang biner Lontar langsung melalui terminal:</p>
       <pre>curl -fsSL https://crootagent.github.io/install.sh | bash</pre>
-      <p>Atau unduh rilis resmi dari <a href="https://github.com/CRootAgent/crootagent/releases/latest">GitHub Releases CRootAgent/crootagent</a>.</p>
+      <p>Unduh rilis resmi dari <a href="https://github.com/CRootAgent/crootagent/releases/latest">GitHub Releases CRootAgent/crootagent</a>.</p>
     </div>
   </noscript>
   <script type="module" src="/src/main.jsx"></script>

@@ -10,8 +10,8 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          motion: ['motion', '@react-spring/web'],
-          engines: ['gsap', 'animejs'],
+          motion: ['motion'],
+          gsap: ['gsap', 'lenis'],
         },
       },
     },
