@@ -42,13 +42,13 @@ export default function HeroCakepan({ userOS, matchedAsset, introDone, onCopyCom
       const t = Math.min(1, (now - start) / duration);
       const p = 1 - Math.pow(1 - t, 3);
       if (startupNumRef.current) {
-        startupNumRef.current.textContent = `${(4.27 * p).toFixed(2).replace('.', ',')} ms`;
+        startupNumRef.current.textContent = `${(4.77 * p).toFixed(2).replace('.', ',')} ms`;
       }
       if (ramNumRef.current) {
-        ramNumRef.current.textContent = `${(9.51 * p).toFixed(2).replace('.', ',')} MB`;
+        ramNumRef.current.textContent = `${(9.17 * p).toFixed(2).replace('.', ',')} MB`;
       }
       if (testNumRef.current) {
-        testNumRef.current.textContent = `${Math.round(173 * p)} uji`;
+        testNumRef.current.textContent = `${Math.round(197 * p)} uji`;
       }
       if (t < 1) {
         rafId = requestAnimationFrame(tick);
@@ -268,13 +268,13 @@ export default function HeroCakepan({ userOS, matchedAsset, introDone, onCopyCom
 
           <motion.div className="l-hero-proofline tabular" {...fadeUp(0.44)}>
             <span>
-              <strong ref={startupNumRef}>4,27 ms</strong> startup biner Rust
+              <strong ref={startupNumRef}>4,77 ms</strong> startup biner Rust
             </span>
             <span>
-              <strong ref={ramNumRef}>9,51 MB</strong> memori siaga
+              <strong ref={ramNumRef}>9,17 MB</strong> memori siaga
             </span>
             <span>
-              <strong ref={testNumRef}>173 uji</strong> lulus di 3 platform
+              <strong ref={testNumRef}>197 uji</strong> lulus di 3 platform
             </span>
           </motion.div>
         </div>

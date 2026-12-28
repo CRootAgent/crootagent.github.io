@@ -18,12 +18,12 @@ export const CAKEPAN_LEAVES = [
     platform: 'Lontar CLI',
     subtitle: 'Biner Rust tunggal di terminal Anda',
     summary:
-      'Menyunting berkas secara bedah dengan pratinjau diff sebelum menulis, menelusuri repositori, mengindeks dokumen ke SQLite FTS5, dan menyambung perkakas MCP lokal.',
+      'Menyunting berkas secara bedah (edit_file 3-tingkat) dengan pratinjau diff, HTTP/2 pooling, KV-cache prefix, SQLite WAL FTS5, notifikasi 3-nada, dan perkakas MCP lokal.',
     facts: [
-      { label: 'Startup dingin (n=30)', value: '4,27 ms' },
-      { label: 'Memori siaga RSS', value: '9,51 MB' },
+      { label: 'Startup dingin (n=30)', value: '4,77 ms' },
+      { label: 'Memori siaga RSS', value: '9,17 MB' },
       { label: 'Perkakas bawaan', value: '14 tool + MCP' },
-      { label: 'Uji otomatis Rust', value: '107 lulus' },
+      { label: 'Uji otomatis Rust', value: '121 lulus' },
     ],
     command: 'curl -fsSL https://crootagent.github.io/install.sh | bash',
     actionLabel: 'Lihat perintah pasang CLI',
@@ -36,12 +36,12 @@ export const CAKEPAN_LEAVES = [
     platform: 'Lontar Web Console',
     subtitle: 'Ruang kerja browser berbasis CrootJS tanpa instalasi',
     summary:
-      'Streaming langsung dari API pilihan Anda tanpa server relai. Membaca berkas teks, PDF, DOCX, PPTX, XLSX, EPUB, dan ZIP di browser, serta mencetak kode QR lontar1z. untuk ponsel.',
+      'Streaming langsung tanpa server relai dengan penyimpanan IndexedDB, antrean prompt editable, notifikasi 3-nada Web Audio, ekstraksi PDF/Office/EPUB/ZIP aman, dan QR lontar1z.',
     facts: [
       { label: 'Pustaka inti', value: 'React 19 + CrootJS 0.0.28' },
       { label: 'Enkripsi lokal', value: 'WebCrypto AES-256-GCM' },
       { label: 'Mode kerja', value: 'Build, Plan, Study' },
-      { label: 'Uji otomatis Web', value: '31 lulus' },
+      { label: 'Uji otomatis Web', value: '34 lulus' },
     ],
     command: 'lontar serve --port 4310',
     actionLabel: 'Buka Lontar Web Console',
@@ -54,12 +54,12 @@ export const CAKEPAN_LEAVES = [
     platform: 'Lontar Android',
     subtitle: 'Klien Kotlin ringan dengan impor sekali pindai QR',
     summary:
-      'Dirancang khusus untuk dibawa bergerak tanpa repot mengetik API key di layar ponsel. Pindai QR portrait dari CLI atau Web ke EncryptedSharedPreferences, lengkap dengan kunci biometrik dan riwayat Room.',
+      'Dirancang untuk dibawa bergerak tanpa mengetik API key di layar ponsel. Pindai QR portrait ke EncryptedSharedPreferences, lengkap dengan Room v2, biometrik, dan notifikasi 3-nada.',
     facts: [
       { label: 'Alur kredensial', value: 'Impor QR lontar1z. / berkas' },
       { label: 'Proteksi perangkat', value: 'Jetpack Biometric + Keystore' },
       { label: 'Dukungan jaringan', value: 'OkHttp SSE bebas CORS' },
-      { label: 'Uji unit JUnit', value: '35 lulus' },
+      { label: 'Uji unit JUnit', value: '42 lulus' },
     ],
     command: 'lontar config export --qr',
     actionLabel: 'Unduh APK rilis Android',
@@ -68,18 +68,18 @@ export const CAKEPAN_LEAVES = [
   },
 ];
 
-// Real verified datasets from laporan/artikel_ieee_access/scripts/q1_exp12_results.json
+// Real verified datasets from laporan/artikel_ieee_access/scripts/q1_exp12_results.json (Lontar v5.0)
 export const EXP1_STARTUP = [
-  { id: 'lontar', name: 'Lontar CLI (Rust)', meanMs: 4.27, stdMs: 0.23, ratioLabel: 'Acuan (1x)', highlight: true },
-  { id: 'python', name: 'Python 3.14 (kosong)', meanMs: 20.0, stdMs: 0.26, ratioLabel: '4,68x lebih lambat', highlight: false },
-  { id: 'node', name: 'Node.js 24 (kosong)', meanMs: 23.58, stdMs: 0.23, ratioLabel: '5,52x lebih lambat', highlight: false },
-  { id: 'npx', name: 'npx wrapper', meanMs: 79.09, stdMs: 12.31, ratioLabel: '18,52x lebih lambat', highlight: false },
+  { id: 'lontar', name: 'Lontar CLI (Rust)', meanMs: 4.77, stdMs: 0.37, ratioLabel: 'Acuan (1x)', highlight: true },
+  { id: 'python', name: 'Python 3.14 (kosong)', meanMs: 20.68, stdMs: 1.82, ratioLabel: '4,34x lebih lambat', highlight: false },
+  { id: 'node', name: 'Node.js 24 (kosong)', meanMs: 23.88, stdMs: 0.45, ratioLabel: '5,01x lebih lambat', highlight: false },
+  { id: 'npx', name: 'npx wrapper', meanMs: 72.07, stdMs: 8.21, ratioLabel: '15,11x lebih lambat', highlight: false },
 ];
 
 export const EXP1_RSS = [
-  { id: 'lontar', name: 'Lontar CLI (Rust)', meanMb: 9.51, note: 'Biner statis 15,44 MB', highlight: true },
-  { id: 'python', name: 'Python 3 REPL', meanMb: 18.81, note: '1,98x lebih besar', highlight: false },
-  { id: 'node', name: 'Node.js REPL', meanMb: 43.51, note: '4,58x lebih besar (hemat 78,1%)', highlight: false },
+  { id: 'lontar', name: 'Lontar CLI (Rust)', meanMb: 9.17, note: 'Biner LTO+strip 12,27 MB', highlight: true },
+  { id: 'python', name: 'Python 3 REPL', meanMb: 18.51, note: '2,02x lebih besar', highlight: false },
+  { id: 'node', name: 'Node.js REPL', meanMb: 43.51, note: '4,74x lebih besar (hemat 78,9%)', highlight: false },
 ];
 
 // Real verified datasets from laporan/artikel_ieee_access/scripts/q1_exp34_results.json
@@ -258,6 +258,7 @@ lontar "Audit alur auth di src/" # Eksekusi satu perintah langsung
 /custom nama https://.../v1      # Tambah endpoint OpenAI-compatible
 /qr                              # Tampilkan QR lontar1z. untuk Android
 /queue edit 1 <teks baru>        # Sunting prompt di antrean saat bekerja
+/notify test [failover|error]   # Uji 3 nada notifikasi kustom
 lontar usage --days 7            # Pantau pemakaian token lokal
 lontar study-guide / prd         # Bangun dokumen dari berkas SQLite`,
   },
@@ -290,5 +291,5 @@ export const FALLBACK_CLI_ASSETS = [
 ];
 
 export const FALLBACK_ANDROID_ASSETS = [
-  { osLabel: 'Android APK (Siap Pasang)', name: 'lontar-v5.0.apk', size: 8178892, url: MOBILE_RELEASES_PAGE },
+  { osLabel: 'Android APK (Siap Pasang)', name: 'lontar-v5.0.apk', size: 17925035, url: MOBILE_RELEASES_PAGE },
 ];

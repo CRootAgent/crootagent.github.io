@@ -170,7 +170,7 @@ export default function BenchmarkStage() {
           <p className="l-section-kicker">Pengukuran nyata, bukan perkiraan</p>
           <h2 className="l-h2">Angka yang bisa diuji ulang di terminal Anda.</h2>
           <p className="l-section-lead">
-            Seluruh grafik di bawah berasal langsung dari empat eksperimen otomatis Lontar v4.2 pada
+            Seluruh grafik di bawah berasal langsung dari empat eksperimen otomatis Lontar v5.0 pada
             perangkat Apple Silicon ARM64. Pilih percobaan atau ubah parameternya untuk melihat
             perilaku sistem secara langsung.
           </p>
@@ -279,9 +279,9 @@ export default function BenchmarkStage() {
                   </div>
 
                   <div className="l-bench-aside">
-                    <div className="l-big-figure tabular">9,51 MB</div>
+                    <div className="l-big-figure tabular">9,17 MB</div>
                     <p style={{ margin: '10px 0 18px', fontSize: '0.94rem', color: 'var(--teak-ink-2)' }}>
-                      Rata-rata memori siaga (idle RSS, n = 5) biner statis Rust, 78,1% lebih hemat
+                      Rata-rata memori siaga (idle RSS, n = 5) biner statis Rust, 78,9% lebih hemat
                       dibanding Node.js REPL kosong.
                     </p>
 
@@ -320,7 +320,7 @@ export default function BenchmarkStage() {
 
                 <div className="l-bench-footnote">
                   Sumber data: <code>q1_exp12_results.json</code>, diukur pada macOS Apple Silicon ARM64
-                  memakai biner rilis <code>lontar</code> 15,44 MB tanpa runtime tambahan.
+                  memakai biner rilis <code>lontar</code> 12,27 MB (LTO+strip) tanpa runtime tambahan.
                 </div>
               </motion.div>
             )}

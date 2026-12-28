@@ -10,7 +10,7 @@ const ZERO_PROOFS = [
   { label: 'Catatan percakapan atau berkas tersimpan di server pengembang', tag: '0 byte' },
   { label: 'Cookie pelacak, analitik pihak ketiga, atau pendaftaran akun', tag: 'Tidak ada' },
   { label: 'Kerentanan dependensi tercatat pada cargo audit dan npm audit', tag: '0 CVE' },
-  { label: 'Kasus uji otomatis lulus lintas repositori (107 Rust, 31 Web, 35 Android)', tag: '173 / 173' },
+  { label: 'Kasus uji otomatis lulus lintas repositori (121 Rust, 34 Web, 42 Android)', tag: '197 / 197' },
 ];
 
 export default function PrivacyMonolith({ onOpenLegal }) {
