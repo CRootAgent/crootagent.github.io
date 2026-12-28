@@ -290,5 +290,5 @@ export const FALLBACK_CLI_ASSETS = [
 ];
 
 export const FALLBACK_ANDROID_ASSETS = [
-  { osLabel: 'Android APK (Siap Pasang)', name: 'lontar-v4.2.apk', size: 8178892, url: MOBILE_RELEASES_PAGE },
+  { osLabel: 'Android APK (Siap Pasang)', name: 'lontar-v5.0.apk', size: 8178892, url: MOBILE_RELEASES_PAGE },
 ];
