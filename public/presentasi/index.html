@@ -45,7 +45,7 @@
           <button type="button" class="map-card" data-croot-target="#profil">
             <span class="map-step">02</span>
             <h3>Peran Tim &amp; Capstone</h3>
-            <p>Zakky (714250028) &amp; Izat (714250024), 197 test lolos</p>
+            <p>Zakky (714250028) &amp; Izat (714250024), 203 test lolos</p>
           </button>
           <button type="button" class="map-card" data-croot-target="#arsitektur">
             <span class="map-step">03</span>
@@ -95,30 +95,31 @@
             <li><strong>Jeda Startup Terasa:</strong> Membutuhkan 300-600 ms untuk memuat interpreter &amp; modul dependensi.</li>
             <li><strong>Ketergantungan Lingkungan:</strong> Rawan gagal jika versi Node, npm, atau Python di laptop berbeda.</li>
             <li><strong>Terkunci Satu Provider:</strong> Banyak alat mengikat pengguna ke satu vendor atau butuh login akun.</li>
+            <li><strong>Tujuan &amp; Metodologi (DSRM):</strong> Membangun asisten Rust lokal-pertama (RAG FTS5, failover multi-LLM, sinkronisasi QR AEAD) dengan evaluasi empiris <em>head-to-head</em> (<em>n</em> = 30).</li>
           </ul>
         </div>
         <div class="slide-visual">
           <div class="visual-card">
-            <h4>Perbandingan Beban Memori Idle</h4>
+            <h4>Perbandingan Beban Memori (<em>n</em> = 30)</h4>
             <div class="bar-meter">
               <div class="bar-label-row">
-                <span>Agen Node.js / Python</span>
-                <span class="mono-val warn">~180 MB</span>
+                <span>OpenCode CLI / Agen JS</span>
+                <span class="mono-val warn">123–180 MB</span>
               </div>
               <div class="bar-track">
-                <div class="bar-fill full">180 MB</div>
+                <div class="bar-fill full">123–180 MB</div>
               </div>
             </div>
             <div class="bar-meter">
               <div class="bar-label-row">
                 <span>Lontar CLI (Rust Statis)</span>
-                <span class="mono-val ok">9,17 MB</span>
+                <span class="mono-val ok">9,01 MB</span>
               </div>
               <div class="bar-track">
-                <div class="bar-fill slim">9,17 MB</div>
+                <div class="bar-fill slim">9,01 MB</div>
               </div>
             </div>
-            <p class="card-footnote">Penghematan memori 93,9%&ndash;96,9% (150&ndash;300 MB) dengan biner LTO+strip 12,27 MB.</p>
+            <p class="card-footnote">Idle interaktif 9,01 MB (hemat 94,0%&ndash;97,0% vs 150&ndash;300 MB); Peak RSS 5,18 MB vs OpenCode 123,08 MB (-95,8%).</p>
           </div>
         </div>
       </section>
@@ -151,7 +152,7 @@
               <li><strong>121 Test CLI Rust:</strong> HTTP/2 pooling, KV-cache, SQLite WAL FTS5, <code>edit_file</code> 3-tingkat, loop 150 langkah, smart <code>/retry</code>, 3-WAV notify, dan QR <code>lontar1z.</code>.</li>
               <li><strong>34 Test Lontar Web:</strong> IndexedDB, ekstraksi PPTX/XLSX/EPUB/ZIP aman, SSE idle-reset, retry 429, 32k guard, dan WebCrypto <code>lontar1z.</code>.</li>
               <li><strong>42 Test Android Unit:</strong> Room v2, kontras WCAG 2.2 AA (42/42), PDF native, retry 429, <code>attachmentContext</code>, backup JSON, dan AES-GCM.</li>
-              <li><strong>Build Terpadu v5.0:</strong> 197/197 test lulus, audit nol kerentanan (<code>cargo</code> &amp; <code>npm</code>), rilis otomatis multi-OS dan APK.</li>
+              <li><strong>Build Terpadu v5.0:</strong> 203/203 test lulus, audit nol kerentanan (<code>cargo</code> &amp; <code>npm</code>), rilis otomatis multi-OS dan APK.</li>
             </ul>
           </div>
         </div>
@@ -272,16 +273,16 @@ Izinkan perubahan berkas? [y/N]: y</code></pre>
 
           <div class="metrics-grid">
             <div class="metric-card">
-              <span class="metric-val accent">197 / 197</span>
-              <span class="metric-label">Total Test Lulus (121 CLI + 34 Web + 42 Android)</span>
+              <span class="metric-val accent">203 / 203</span>
+              <span class="metric-label">Total Test Lulus (125 CLI + 35 Web + 43 Android)</span>
             </div>
             <div class="metric-card">
-              <span class="metric-val ok">9,17 MB</span>
-              <span class="metric-label">Memori Idle CLI (93,9%&ndash;96,9% lebih hemat)</span>
+              <span class="metric-val ok">9,01 MB</span>
+              <span class="metric-label">Idle RSS CLI (n = 30; Peak RSS 5,18 MB)</span>
             </div>
             <div class="metric-card">
-              <span class="metric-val info">4,77 ms</span>
-              <span class="metric-label">Waktu Startup Dingin (n = 30, ARM64)</span>
+              <span class="metric-val info">4,26 ms</span>
+              <span class="metric-label">Startup Dingin (n = 30; 56,9&times; vs OpenCode)</span>
             </div>
             <div class="metric-card">
               <span class="metric-val warn">12,27 MB</span>
@@ -292,15 +293,15 @@ Izinkan perubahan berkas? [y/N]: y</code></pre>
           <div class="bench-compare">
             <div class="bench-item">
               <span class="bench-title">Lontar CLI v5.0 (Rust)</span>
-              <span class="bench-spec">12,27 MB biner &middot; 4,77 ms startup &middot; 9,17 MB RAM</span>
+              <span class="bench-spec">4,26 ms startup &middot; 5,18 MB Peak / 9,01 MB Idle &middot; 12,27 MB biner</span>
             </div>
             <div class="bench-item">
-              <span class="bench-title">Python 3.14 / Node.js v24</span>
-              <span class="bench-spec">20,68 / 23,88 ms startup &middot; 18,51 / 43,51 MB RAM</span>
+              <span class="bench-title">Head-to-Head (n = 30, p &lt; 10<sup>-15</sup>)</span>
+              <span class="bench-spec">Codex 9,65 ms / 15,21 MB &middot; OpenCode 242,63 ms / 123,08 MB</span>
             </div>
             <div class="bench-item">
-              <span class="bench-title">Failover, 32k &amp; QR Sync</span>
-              <span class="bench-spec">100% pulih 429/32k (1,97 ms) &middot; QR <code>lontar1z.</code> 575 kar.</span>
+              <span class="bench-title">RAG 61 Berkas, Failover &amp; Coverage</span>
+              <span class="bench-spec">95% R@4 (0,060 ms) &middot; 100% pulih 429/32k &middot; Core 65,51% (db 95,77%)</span>
             </div>
           </div>
         </div>
@@ -354,7 +355,7 @@ Izinkan perubahan berkas? [y/N]: y</code></pre>
           </div>
           <div class="point-box">
             <h4>Aman &amp; Terverifikasi</h4>
-            <p>HITL diff preview, arsip aman anti ZIP-slip, audit nol kerentanan, serta 197/197 test lulus 100%.</p>
+            <p>HITL diff preview, arsip aman anti ZIP-slip, audit nol kerentanan, serta 203/203 test lulus 100%.</p>
           </div>
         </div>
 

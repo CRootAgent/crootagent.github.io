@@ -48,7 +48,7 @@ export default function HeroCakepan({ userOS, matchedAsset, introDone, onCopyCom
         ramNumRef.current.textContent = `${(9.17 * p).toFixed(2).replace('.', ',')} MB`;
       }
       if (testNumRef.current) {
-        testNumRef.current.textContent = `${Math.round(197 * p)} uji`;
+        testNumRef.current.textContent = `${Math.round(203 * p)} uji`;
       }
       if (t < 1) {
         rafId = requestAnimationFrame(tick);
@@ -274,7 +274,7 @@ export default function HeroCakepan({ userOS, matchedAsset, introDone, onCopyCom
               <strong ref={ramNumRef}>9,17 MB</strong> memori siaga
             </span>
             <span>
-              <strong ref={testNumRef}>197 uji</strong> lulus di 3 platform
+              <strong ref={testNumRef}>203 uji</strong> lulus di 3 platform
             </span>
           </motion.div>
         </div>
