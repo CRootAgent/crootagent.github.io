@@ -4,7 +4,7 @@ set -eo pipefail
 # Lontar CLI Interactive Installer for macOS & Linux
 # Minimalist AI Agent with NotebookLM Grounding & OpenCode Terminal UX
 
-REPO="CRootAgent/lontar"
+REPO="CRootAgent/crootagent"
 DEFAULT_INSTALL_DIR="$HOME/.local/bin"
 TARGET_DIR="${LONTAR_INSTALL_DIR:-$DEFAULT_INSTALL_DIR}"
 AUTO_YES=false
