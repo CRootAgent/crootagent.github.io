@@ -1,5 +1,10 @@
 # Changelog Landing Page Lontar
 
+## v5.1
+
+### Pembaruan
+- **Sinkronisasi Ekosistem v5.1 & 203 Uji:** Memperbarui metrik pengujian menjadi `203/203` lintas 3 platform, menyinkronkan perbaikan skrip installer Windows `install.ps1`, serta memperbarui dek presentasi tertanam (`public/presentasi/`) dengan hasil *head-to-head* `n = 30` terbaru.
+
 ## v5.0
 
 ### Pembaruan
